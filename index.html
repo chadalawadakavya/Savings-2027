@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 Savings Challenge</title>
+<meta name="claude:search" content="A 365-box savings challenge tracker for 2027. Tick an amount from 1 to 365 rupees each day and watch the total grow toward ₹66,795, with streaks, monthly chart, history and backup. Soft pastel theme. Demo ticking before 2027, with saved date and time.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fdf6fb;--card:rgba(255,255,255,.72);--line:#e6d6ee;--gold:#7a559f;--em:#8fd3b6;--text:#40354f;--mute:#726682;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#ffe4ef,#eee6ff 45%,#def5ee) fixed var(--bg);color:var(--text);font:15px/1.5 Manrope,system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:20px 14px 60px}
+h1,h2{font-family:Fraunces,Georgia,serif;color:var(--gold);margin:0}
+h1{font-size:2rem;text-align:center}h2{font-size:1.25rem;margin-bottom:10px}
+section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:14px;backdrop-filter:blur(12px)}
+.ring{width:220px;height:220px;margin:auto;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p,0)*1%),#eee3f5 0);display:grid;place-items:center;transition:--p .6s}
+.ring>div{width:188px;height:188px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center}
+.ring b{font:600 2.1rem Fraunces,serif}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-top:14px;gap:6px}
+.stats b{display:block;font-size:1.15rem;color:var(--gold)}.mute,.stats span{color:var(--mute);font-size:.85rem}
+button,input,select,textarea{font:inherit;color:var(--text);border-radius:12px;border:1px solid var(--line);background:#fff;padding:11px 14px}
+button{cursor:pointer;font-weight:700}button.go{background:#ffc8dd;color:#40354f}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>input{flex:1;min-width:0}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:7px;margin-top:12px}
+#grid button{height:52px;padding:0;background:#fff0f6;transition:transform .15s}
+#grid button:nth-child(3n+2){background:#f0ebff}#grid button:nth-child(3n){background:#e8f4ff}
+#grid button:active{transform:scale(.92)}
+#grid button.on{background:#b5ead7;border-color:#4fae8a;color:#1d5c45}
+#grid button.on::after{content:" ✓"}
+#grid button.hit{outline:3px solid var(--gold);transform:scale(1.12)}
+#chart{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;height:150px;align-items:end;text-align:center;font-size:.7rem;color:var(--mute)}
+#chart i{display:block;background:linear-gradient(var(--gold),var(--em));border-radius:5px 5px 0 0}
+ul{list-style:none;padding:0;margin:0;max-height:260px;overflow:auto}
+li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+li button{padding:5px 10px}
+dialog{background:#fff;color:var(--text);border:1px solid var(--gold);border-radius:20px;width:min(90vw,360px);padding:20px}
+dialog::backdrop{background:rgba(64,53,79,.45)}dialog select,dialog textarea{width:100%;margin:10px 0}
+#toast{position:fixed;left:14px;right:14px;bottom:0;margin-bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--gold);color:#fff;border-radius:14px;padding:12px;text-align:center;font-weight:700;display:none;z-index:5}
+.coin{position:fixed;top:-20px;width:12px;height:12px;border-radius:50%;background:var(--gold);animation:fall 2.4s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.coin{display:none}}
+:root[data-pal=sage]{--bg:#f3f7f1;--line:#cfdccb;--gold:#47684d;--bg1:#e3efdc;--bg2:#f7f4e8;--bg3:#d8e8dc;--a:#cfe3c6;--t1:#eef6ea;--t2:#f6f3e4;--t3:#e4efe6}
+:root[data-pal=ocean]{--bg:#f0f8fb;--line:#c5dee8;--gold:#1f6480;--bg1:#d9f0fa;--bg2:#eef6ff;--bg3:#d5f2ee;--a:#b8e2f2;--t1:#e6f6fc;--t2:#edf0ff;--t3:#e2f7f3}
+:root[data-pal=lavender]{--gold:#66509c;--bg1:#ece4ff;--bg2:#f8f0ff;--bg3:#e2e8ff;--a:#d9ccff;--t1:#f2edff;--t2:#fbefff;--t3:#eaeeff}
+:root[data-pal=peach]{--bg:#fff7f1;--line:#f1d5c3;--gold:#99522f;--bg1:#ffe3d1;--bg2:#fff3dc;--bg3:#ffe0e4;--a:#ffcdb2;--t1:#fff0e6;--t2:#fff7e0;--t3:#ffeaec}
+:root[data-pal=midnight]{color-scheme:dark;--bg:#151a33;--card:rgba(255,255,255,.07);--line:#3a4270;--gold:#cbbcff;--text:#f1efff;--mute:#aeb0d6;--bg1:#232a55;--bg2:#151a33;--bg3:#2b2350;--a:#f4b8da;--t1:#252c52;--t2:#2d2850;--t3:#20324f;--solid:#1f2547}
+body{background:linear-gradient(160deg,var(--bg1,#ffe4ef),var(--bg2,#eee6ff) 45%,var(--bg3,#def5ee)) fixed var(--bg)}
+button,input,select,textarea,dialog,.ring>div{background:var(--solid,#fff)}
+button.go{background:var(--a,#ffc8dd);color:#40354f}
+#grid button{background:var(--t1,#fff0f6)}#grid button:nth-child(3n+2){background:var(--t2,#f0ebff)}#grid button:nth-child(3n){background:var(--t3,#e8f4ff)}#grid button.on{background:#b5ead7}
+#grid.pending .on,#grid.done button:not(.on){display:none}
+.ring{box-shadow:0 14px 40px rgba(122,85,159,.2)}section{box-shadow:0 10px 30px rgba(80,60,110,.08)}
+#welcome{position:fixed;inset:0;z-index:4;display:grid;place-content:center;gap:14px;text-align:center;padding:24px;background:linear-gradient(160deg,var(--bg1,#ffe4ef),var(--bg2,#eee6ff),var(--bg3,#def5ee))}
+#welcome[hidden]{display:none}#welcome h1{font-size:2.6rem}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:6px 12px;margin:3px;opacity:.4}.chip.got{opacity:1;background:var(--a,#ffc8dd);color:#40354f}
+:root[data-pal=midnight] #toast{color:#151a33}
+h1{font-size:2.3rem;background:linear-gradient(90deg,var(--gold),#d9679b,var(--gold));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200%}}
+section{border-radius:26px}.stats>div{background:var(--t2,#f0ebff);border-radius:16px;padding:10px 4px}
+#next,#quote{text-align:center;font-weight:700}#quote{color:var(--mute);font-style:italic}
+</style></head><body>
+<div id="welcome"><h1>2027 Savings<br>Challenge</h1><p class="mute">365 days. ₹66,795. Happy New Year!</p><button class="go" id="enter">Continue with Google</button><p class="mute">Your ticks stay private. The site owner can see your name,<br>email and when you last opened it.</p></div>
+<main>
+<h1>2027 Savings Challenge</h1>
+<p class="mute" style="text-align:center">1 Jan to 31 Dec. One box a day, any amount you like.</p>
+<p id="quote"></p>
+<section id="demo" hidden><b>Demo mode.</b> Try ticking now. On 1 January 2027 the real challenge starts empty. <button id="reset">Clear demo</button></section>
+<p style="text-align:center"><b id="hello"></b><br><small class="mute" id="sync"></small></p>
+<div class="row" style="justify-content:center"><select id="pal" aria-label="Theme"><option value="">🌸 Blossom</option><option value="sage">🌿 Sage</option><option value="ocean">🌊 Ocean</option><option value="lavender">💜 Lavender</option><option value="peach">🍑 Peach</option><option value="midnight">🌙 Midnight</option></select><button id="share">Share progress</button></div>
+<section><h2>My 2027 dream</h2><div class="row"><input id="dream" maxlength="60" placeholder="e.g. new phone, a trip" aria-label="My dream"></div></section>
+<section>
+ <div class="ring" id="ring"><div><b id="total"></b><span class="mute">saved of ₹66,795</span><span id="pct"></span></div></div>
+ <p id="next"></p>
+ <div class="stats">
+  <div><b id="left"></b><span>remaining</span></div>
+  <div><b id="days"></b><span>days completed</span></div>
+  <div><b id="streak"></b><span>day streak</span></div>
+  <div><b id="best"></b><span>best streak</span></div>
+  <div><b id="dleft"></b><span>days left in 2027</span></div>
+  <div><b id="avg"></b><span>average per tick</span></div>
+ </div>
+</section>
+<section>
+ <h2>Pick today’s amount</h2>
+ <div class="row"><input id="q" type="number" min="1" max="365" inputmode="numeric" placeholder="Type amount, e.g. 200" aria-label="Amount"><button id="find" class="go">Find</button><button id="rand">Suggest a number</button></div>
+ <div class="row" style="margin-top:8px"><select id="filter" aria-label="Show boxes"><option value="">All boxes</option><option value="pending">Not ticked</option><option value="done">Ticked</option></select></div>
+ <div class="row" style="margin-top:8px"><select id="tier" aria-label="Suggestion range"><option value="1,365">Suggest: any amount</option><option value="1,100">Easy ₹1–100</option><option value="101,250">Medium ₹101–250</option><option value="251,365">Boost ₹251–365</option></select><label><input type="checkbox" id="multi"> More than one tick a day</label></div>
+ <div id="grid"></div>
+</section>
+<section><h2>Month by month</h2><div id="chart"></div></section>
+<section><h2>Badges</h2><div id="badges"></div></section>
+<section id="friends" hidden><h2>Friends using this</h2><ul id="members"></ul></section>
+<section><h2>Questions or ideas?</h2><textarea id="msg" rows="3" maxlength="1000" style="width:100%" aria-label="Your message"></textarea><div class="row"><button class="go" id="send">Send message</button><button id="out">Sign out</button></div></section>
+<section id="inbox" hidden><h2>Messages</h2><ul id="msgs"></ul></section>
+<section><h2>History</h2><ul id="hist"></ul></section>
+<section><h2>Backup</h2><div class="row"><button id="csv">Download Excel (CSV)</button><button id="clear">Reset all</button><button id="exp">Export backup</button><button id="imp">Import backup</button></div></section>
+</main>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+// ===== Fill these 3 before deploying =====
+const firebaseConfig={apiKey:"AIzaSyBD-vZWAD5qWFSyg1efTxu11xmhQhIgEP4",authDomain:"savings-2027-9036f.firebaseapp.com",projectId:"savings-2027-9036f",appId:"1:1009490881816:web:27c6e8676f65a54fc1826d"};
+const OWNER_EMAIL="chadalawadakavya5@gmail.com";
+const WEB3FORMS_KEY="PASTE";
+// =========================================
+const $=id=>document.getElementById(id),GOAL=66795,START='2027-01-01',END='2027-12-31';
+let data={},dream='',ref=null;
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const stamp=()=>{const d=new Date;return iso(d)+'T'+d.toTimeString().slice(0,5)};
+const when=a=>a?new Date(a).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}):'';
+const DEMO=iso(new Date)<START,KEY=DEMO?'savings2027demo2':'savings2027';
+const nice=s=>new Date(s+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+const esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const rs=n=>'₹'+n.toLocaleString('en-IN');
+function clean(o){const r={},used=new Set;for(const[n,v]of Object.entries(o||{})){const d=v&&v.d,note=String(v&&v.note||'').slice(0,60),at=v&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(v.at)?v.at:'';if(/^\d+$/.test(n)&&n>=1&&n<=365&&/^\d{4}-\d\d-\d\d$/.test(d)&&!isNaN(new Date(d+'T00:00'))&&(DEMO||d.startsWith('2027'))){r[n]={d,at,note}}}return r}
+
+const save=()=>{if(ref)ref.set(JSON.parse(JSON.stringify({ticks:data,dream}))).catch(()=>toast('Save failed. Check your internet.'))};
+const sum=()=>Object.keys(data).reduce((a,n)=>a+ +n,0);
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3200)}
+function modal(html,ok,label){const d=$('dlg');d.innerHTML=html+'<div class="row"><button id="no">Cancel</button>'+(ok?'<button class="go" id="yes">'+label+'</button>':'')+'</div>';$('no').onclick=()=>d.close();if(ok)$('yes').onclick=()=>{d.close();ok()};d.showModal()}
+function freeDays(){const out=[],today=iso(new Date),used=new Set(Object.values(data).map(v=>v.d));if(DEMO)return[today];for(let d=new Date(2027,0,1);iso(d)<=today&&iso(d)<=END;d.setDate(d.getDate()+1))if(($('multi').checked||!used.has(iso(d))))out.unshift(iso(d));return out}
+function tap(n){
+ if(data[n])return modal(`<h2>Undo ${rs(n)}?</h2><p>For ${nice(data[n].d)}. Saved on ${when(data[n].at)}.</p>`,()=>{delete data[n];save();draw();toast(rs(n)+' removed')},'Remove tick');
+ const today=iso(new Date);
+ const free=freeDays();
+ if(!free.length)return toast('Every day so far has a tick. Come back tomorrow.');
+ const opts=free.map(d=>`<option value="${d}">${DEMO?'Demo, today':d==today?'Today':'Missed day'}: ${nice(d)}</option>`).join('');
+ modal(`<h2>Save ${rs(n)}?</h2><p>Tick it after you’ve put the money aside.</p><select id="day" aria-label="Day">${opts}</select><input id="note" maxlength="60" placeholder="Note (optional)" style="width:100%;margin-bottom:10px" aria-label="Note">`,()=>{
+  const before=sum();data[n]={d:$('day').value,at:stamp(),note:$('note').value.trim()};save();draw();
+  const m=[1,.75,.5,.25].find(p=>before<GOAL*p&&sum()>=GOAL*p);
+  if(m){coins();toast(m==1?'You did it. ₹66,795 saved!':m*100+'% of your goal reached!')}else toast(rs(n)+' saved')},'Tick it')
+}
+function coins(){for(let i=0;i<60;i++){const c=document.createElement('span');c.className='coin';c.style.left=Math.random()*100+'vw';c.style.animationDelay=Math.random()+'s';document.body.append(c);setTimeout(()=>c.remove(),3600)}}
+for(let n=1;n<=365;n++){const b=document.createElement('button');b.textContent=n;b.id='b'+n;b.onclick=()=>tap(n);$('grid').append(b)}
+function show(n){const b=$('b'+n);if(!b)return toast('Enter a number from 1 to 365');b.scrollIntoView({block:'center',behavior:'smooth'});b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),2500);if(data[n])toast(rs(n)+' is already ticked')}
+$('find').onclick=()=>show(+$('q').value);
+$('q').onkeydown=e=>{if(e.key=='Enter')show(+$('q').value)};
+$('rand').onclick=()=>{const f=[];const[lo,hi]=$('tier').value.split(',').map(Number);for(let n=lo;n<=hi;n++)if(!data[n])f.push(n);if(!f.length)return toast('All boxes in this range are ticked');const n=f[Math.random()*f.length|0];show(n);toast('Try '+rs(n))};
+$('exp').onclick=()=>{modal('<h2>Your backup</h2><p>Copy this and keep it in your notes.</p><textarea id="code" rows="5" readonly></textarea>',()=>{const c=JSON.stringify(data);(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>toast('Backup copied'),()=>toast('Copy failed. Export again and select the text.'))},'Copy');$('code').value=JSON.stringify(data)};
+$('imp').onclick=()=>modal('<h2>Import backup</h2><p>Paste your backup. It replaces the current ticks.</p><textarea id="code" rows="5"></textarea>',()=>{try{const r=clean(JSON.parse($('code').value));if(!Object.keys(r).length)throw 0;data=r;save();draw();toast('Backup imported')}catch(e){toast('That backup could not be read. Paste the full text.')}},'Import');
+function draw(){
+ const t=sum(),p=t/GOAL*100,dates=new Set(Object.values(data).map(v=>v.d));
+ const got=[['First tick',dates.size>0],['7 day streak',0],['30 boxes',Object.keys(data).length>=30],['₹10,000',t>=10000],['Halfway',t>=GOAL/2],['All 365',t>=GOAL]];
+ let best=0,run=0,prev=0;[...dates].sort().forEach(x=>{const v=Date.parse(x)/864e5;run=v-prev==1?run+1:1;prev=v;best=Math.max(best,run)});got[1][1]=best>=7;
+ $('best').textContent=best;const c=Object.keys(data).length;$('avg').textContent=rs(c?Math.round(t/c):0);
+ $('dleft').textContent=Math.min(365,Math.max(0,Math.ceil((new Date(2028,0,1)-new Date)/864e5)));
+ const nx=[.25,.5,.75,1].find(p=>t<GOAL*p);$('next').textContent=nx?rs(Math.ceil(GOAL*nx)-t)+' to reach '+nx*100+'%':'Goal complete 🎉';
+ $('badges').innerHTML=got.map(([n,ok])=>`<span class="chip${ok?' got':''}">${n}</span>`).join('');
+ $('total').textContent=rs(t);$('left').textContent=rs(GOAL-t);$('days').textContent=(DEMO?Object.keys(data).length:dates.size)+'/365';$('pct').textContent=p.toFixed(1)+'%';$('ring').style.setProperty('--p',p);
+ let s=0,d=new Date;if(!dates.has(iso(d)))d.setDate(d.getDate()-1);while(dates.has(iso(d))){s++;d.setDate(d.getDate()-1)}$('streak').textContent=s;
+ for(let n=1;n<=365;n++){const b=$('b'+n);b.classList.toggle('on',!!data[n]);b.setAttribute('aria-pressed',!!data[n])}
+ const m=Array(12).fill(0);for(const[n,x]of Object.entries(data))m[+x.d.slice(5,7)-1]+=+n;
+ const max=Math.max(...m,1);
+ $('chart').innerHTML=m.map((v,i)=>`<div title="${rs(v)}"><i style="height:${v/max*115}px"></i>${'JFMAMJJASOND'[i]}</div>`).join('');
+ const h=Object.entries(data).sort((a,b)=>(b[1].d+b[1].at).localeCompare(a[1].d+a[1].at));
+ $('hist').innerHTML=h.length?h.map(([n,x])=>`<li><span>${nice(x.d)}<br><small class="mute">Saved ${when(x.at)}${x.note?' · '+esc(x.note):''}</small></span><b>${rs(+n)}</b><button onclick="tap(${n})">Undo</button></li>`).join(''):'<li class="mute">No ticks yet. Your first one goes here.</li>';
+}
+$('demo').hidden=!DEMO;
+$('reset').onclick=()=>modal('<h2>Clear demo ticks?</h2>',()=>{data={};save();draw();toast('Demo cleared')},'Clear');
+const pref=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch(e){return''}};
+const pal=v=>{document.documentElement.dataset.pal=v;$('pal').value=v;pref('pal2027',v)};
+pal(pref('pal2027'));$('pal').onchange=e=>pal(e.target.value);
+$('dream').onchange=e=>{dream=e.target.value;save();toast('Dream saved')};
+$('filter').onchange=e=>$('grid').className=e.target.value;
+$('share').onclick=()=>{const m=`I've saved ${rs(sum())} of ₹66,795 in the 2027 Savings Challenge (${Object.keys(data).length}/365 boxes). Join me!`;(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>toast('Message copied'),()=>toast(m))};
+const problem=typeof firebase=='undefined'?'Firebase did not load. Open the deployed link in Chrome.':Object.values(firebaseConfig).includes('PASTE')?'Setup pending: add your Firebase config in index.html.':'';
+if(problem){$('enter').onclick=()=>toast(problem);toast(problem);draw()}else{
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore();
+db.enablePersistence().catch(()=>{});
+$('enter').onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(()=>toast('Login failed. Open this link in Chrome or Safari.'));
+$('out').onclick=()=>auth.signOut().then(()=>location.reload());
+function list(id,rows){$(id).replaceChildren(...rows.map(([x,y])=>{const li=document.createElement('li'),p=document.createElement('b'),q=document.createElement('small');p.textContent=x;q.textContent=y;li.append(p,q);return li}))}
+auth.onAuthStateChanged(async u=>{
+ if(!u)return;
+ $('hello').textContent='Hi, '+(u.displayName||'friend')+' 👋';$('sync').textContent='Loading your data…';
+ db.doc(`users/${u.uid}/saves/${DEMO?'demo':'real'}`).onSnapshot({includeMetadataChanges:true},snap=>{
+  if(!snap.exists&&snap.metadata.fromCache)return;
+  const v=snap.data()||{};data=clean(v.ticks);dream=String(v.dream||'');ref=snap.ref;
+  if(document.activeElement!==$('dream'))$('dream').value=dream;
+  $('welcome').hidden=true;$('sync').textContent=snap.metadata.hasPendingWrites?'Saving…':'Saved to your account';draw()
+ },()=>toast('Could not load your data. Try again.'));
+ const me=db.doc('members/'+u.uid),now=stamp();
+ try{const old=await me.get();await me.set({name:u.displayName||'',email:u.email||'',joined:old.exists&&old.data().joined||now,seen:now})}catch(e){}
+ if(u.email===OWNER_EMAIL){$('friends').hidden=$('inbox').hidden=false;
+  db.collection('members').onSnapshot(q=>list('members',q.docs.map(d=>{const v=d.data();return[String(v.name),v.email+' · last seen '+when(v.seen)]})));
+  db.collection('queries').onSnapshot(q=>list('msgs',q.docs.map(d=>{const v=d.data();return[String(v.from),String(v.text)]})))}
+});
+$('send').onclick=async()=>{const u=auth.currentUser,text=$('msg').value.trim();if(!u||!text)return toast('Write a message first');
+ try{await db.collection('queries').add({uid:u.uid,from:u.email,text,at:stamp()});$('msg').value='';toast('Message sent');
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'Savings Challenge question',email:u.email,name:u.displayName,message:text})}).catch(()=>{})
+ }catch(e){toast('Message not sent. Try again.')}};
+const Q=['Small amounts add up.','One box today is one step closer.','Save first, then spend.','Missed a day? Just start again.','Your dream is worth a box a day.'];
+$('quote').textContent=Q[new Date().getDate()%Q.length];
+$('csv').onclick=()=>{const rows=[['Date','Amount','Saved at','Note'],...Object.entries(data).sort((a,b)=>a[1].d.localeCompare(b[1].d)).map(([n,x])=>[x.d,n,x.at,x.note.replace(/^[=+\-@]/,"'$&")])];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(w=>w.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download='savings-2027.csv';a.click()};
+$('clear').onclick=()=>modal('<h2>Reset all ticks?</h2><p>This cannot be undone. Export a backup first.</p>',()=>{data={};save();draw();toast('All ticks cleared')},'Reset');
+draw();
+}
+</script></body></html>
