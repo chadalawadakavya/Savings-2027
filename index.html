@@ -1,222 +1,2677 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" data-pal="obsidian" data-bg="aurora">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>2027 Savings Challenge</title>
-<meta name="claude:search" content="A 365-box savings challenge tracker for 2027. Tick an amount from 1 to 365 rupees each day and watch the total grow toward ₹66,795, with streaks, monthly chart, history and backup. Soft pastel theme. Demo ticking before 2027, with saved date and time.">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<title>2027 Atelier — Luxury Savings & Life Suite</title>
+<meta name="description" content="A luxury 2027 Savings Challenge, Resolutions, Fullscreen Pomodoro & Stopwatch, Timetable Planner, Personal Diary, and Interactive Calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fdf6fb;--card:rgba(255,255,255,.72);--line:#e6d6ee;--gold:#7a559f;--em:#8fd3b6;--text:#40354f;--mute:#726682;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(160deg,#ffe4ef,#eee6ff 45%,#def5ee) fixed var(--bg);color:var(--text);font:15px/1.5 Manrope,system-ui,sans-serif}
-main{max-width:720px;margin:auto;padding:20px 14px 60px}
-h1,h2{font-family:Fraunces,Georgia,serif;color:var(--gold);margin:0}
-h1{font-size:2rem;text-align:center}h2{font-size:1.25rem;margin-bottom:10px}
-section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:14px;backdrop-filter:blur(12px)}
-.ring{width:220px;height:220px;margin:auto;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p,0)*1%),#eee3f5 0);display:grid;place-items:center;transition:--p .6s}
-.ring>div{width:188px;height:188px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center}
-.ring b{font:600 2.1rem Fraunces,serif}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-top:14px;gap:6px}
-.stats b{display:block;font-size:1.15rem;color:var(--gold)}.mute,.stats span{color:var(--mute);font-size:.85rem}
-button,input,select,textarea{font:inherit;color:var(--text);border-radius:12px;border:1px solid var(--line);background:#fff;padding:11px 14px}
-button{cursor:pointer;font-weight:700}button.go{background:#ffc8dd;color:#40354f}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>input{flex:1;min-width:0}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:7px;margin-top:12px}
-#grid button{height:52px;padding:0;background:#fff0f6;transition:transform .15s}
-#grid button:nth-child(3n+2){background:#f0ebff}#grid button:nth-child(3n){background:#e8f4ff}
-#grid button:active{transform:scale(.92)}
-#grid button.on{background:#b5ead7;border-color:#4fae8a;color:#1d5c45}
-#grid button.on::after{content:" ✓"}
-#grid button.hit{outline:3px solid var(--gold);transform:scale(1.12)}
-#chart{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;height:150px;align-items:end;text-align:center;font-size:.7rem;color:var(--mute)}
-#chart i{display:block;background:linear-gradient(var(--gold),var(--em));border-radius:5px 5px 0 0}
-ul{list-style:none;padding:0;margin:0;max-height:260px;overflow:auto}
-li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
-li button{padding:5px 10px}
-dialog{background:#fff;color:var(--text);border:1px solid var(--gold);border-radius:20px;width:min(90vw,360px);padding:20px}
-dialog::backdrop{background:rgba(64,53,79,.45)}dialog select,dialog textarea{width:100%;margin:10px 0}
-#toast{position:fixed;left:14px;right:14px;bottom:0;margin-bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--gold);color:#fff;border-radius:14px;padding:12px;text-align:center;font-weight:700;display:none;z-index:5}
-.coin{position:fixed;top:-20px;width:12px;height:12px;border-radius:50%;background:var(--gold);animation:fall 2.4s linear forwards;pointer-events:none}
-@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.coin{display:none}}
-:root[data-pal=sage]{--bg:#f3f7f1;--line:#cfdccb;--gold:#47684d;--bg1:#e3efdc;--bg2:#f7f4e8;--bg3:#d8e8dc;--a:#cfe3c6;--t1:#eef6ea;--t2:#f6f3e4;--t3:#e4efe6}
-:root[data-pal=ocean]{--bg:#f0f8fb;--line:#c5dee8;--gold:#1f6480;--bg1:#d9f0fa;--bg2:#eef6ff;--bg3:#d5f2ee;--a:#b8e2f2;--t1:#e6f6fc;--t2:#edf0ff;--t3:#e2f7f3}
-:root[data-pal=lavender]{--gold:#66509c;--bg1:#ece4ff;--bg2:#f8f0ff;--bg3:#e2e8ff;--a:#d9ccff;--t1:#f2edff;--t2:#fbefff;--t3:#eaeeff}
-:root[data-pal=peach]{--bg:#fff7f1;--line:#f1d5c3;--gold:#99522f;--bg1:#ffe3d1;--bg2:#fff3dc;--bg3:#ffe0e4;--a:#ffcdb2;--t1:#fff0e6;--t2:#fff7e0;--t3:#ffeaec}
-:root[data-pal=midnight]{color-scheme:dark;--bg:#151a33;--card:rgba(255,255,255,.07);--line:#3a4270;--gold:#cbbcff;--text:#f1efff;--mute:#aeb0d6;--bg1:#232a55;--bg2:#151a33;--bg3:#2b2350;--a:#f4b8da;--t1:#252c52;--t2:#2d2850;--t3:#20324f;--solid:#1f2547}
-body{background:linear-gradient(160deg,var(--bg1,#ffe4ef),var(--bg2,#eee6ff) 45%,var(--bg3,#def5ee)) fixed var(--bg)}
-button,input,select,textarea,dialog,.ring>div{background:var(--solid,#fff)}
-button.go{background:var(--a,#ffc8dd);color:#40354f}
-#grid button{background:var(--t1,#fff0f6)}#grid button:nth-child(3n+2){background:var(--t2,#f0ebff)}#grid button:nth-child(3n){background:var(--t3,#e8f4ff)}#grid button.on{background:#b5ead7}
-#grid.pending .on,#grid.done button:not(.on){display:none}
-.ring{box-shadow:0 14px 40px rgba(122,85,159,.2)}section{box-shadow:0 10px 30px rgba(80,60,110,.08)}
-#welcome{position:fixed;inset:0;z-index:4;display:grid;place-content:center;gap:14px;text-align:center;padding:24px;background:linear-gradient(160deg,var(--bg1,#ffe4ef),var(--bg2,#eee6ff),var(--bg3,#def5ee))}
-#welcome[hidden]{display:none}#welcome h1{font-size:2.6rem}
-.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:6px 12px;margin:3px;opacity:.4}.chip.got{opacity:1;background:var(--a,#ffc8dd);color:#40354f}
-:root[data-pal=midnight] #toast{color:#151a33}
-h1{font-size:2.3rem;background:linear-gradient(90deg,var(--gold),#d9679b,var(--gold));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
-@keyframes shine{to{background-position:200%}}
-section{border-radius:26px}.stats>div{background:var(--t2,#f0ebff);border-radius:16px;padding:10px 4px}
-#next,#quote{text-align:center;font-weight:700}#quote{color:var(--mute);font-style:italic}
-:root[data-pal=royal]{color-scheme:dark;--bg:#0f0b05;--card:rgba(233,196,106,.07);--line:#6b5524;--gold:#f0ca6b;--text:#fbf3df;--mute:#c3b28a;--bg1:#2a1f08;--bg2:#0f0b05;--bg3:#1d1606;--a:#f0ca6b;--t1:#1f190c;--t2:#261e0d;--t3:#1b160b;--solid:#1a140a}
-:root[data-pal=royal] #grid button.on,:root[data-pal=midnight] #grid button.on{color:#14392b}
-:root[data-pal=royal] #toast{color:#1a140a}
-#jar{width:120px;height:150px;margin:8px auto;border:4px solid var(--line);border-radius:18px 18px 38px 38px;position:relative;overflow:hidden;background:var(--t1,#fff0f6)}
-#jar i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#ffe39a,#d9a520);transition:height 1s}
-#rank,#count{text-align:center;font-weight:700}
-</style></head><body>
-<div id="welcome"><p><b>🎁 A New Year gift from Kavya</b></p><h1>2027 Savings<br>Challenge</h1><p class="mute">365 days. ₹66,795. Happy New Year!</p><button class="go" id="enter">Continue with Google</button><p class="mute">Your ticks stay private. The site owner can see your name,<br>email and when you last opened it.</p></div>
+/* ==================== LUXURY THEME TOKENS ==================== */
+:root {
+  color-scheme: dark;
+  --bg: #0b0a0d;
+  --bg1: #1c1610;
+  --bg2: #0c0b10;
+  --bg3: #17121b;
+  --card: rgba(24, 21, 28, 0.72);
+  --card-strong: rgba(30, 26, 35, 0.92);
+  --solid: #18151d;
+  --line: rgba(226, 194, 125, 0.22);
+  --line-strong: rgba(226, 194, 125, 0.45);
+  --gold: #e5c47a;
+  --gold-2: #f8e4b0;
+  --em: #6fc7a5;
+  --accent: linear-gradient(135deg, #e5c47a 0%, #c89b45 100%);
+  --accent-text: #161108;
+  --text: #f7f2e8;
+  --mute: #aba193;
+  --t1: rgba(229, 196, 122, 0.08);
+  --t2: rgba(255, 255, 255, 0.045);
+  --t3: rgba(111, 199, 165, 0.08);
+  --done-bg: rgba(111, 199, 165, 0.22);
+  --done-border: #59b994;
+  --done-text: #c2f5df;
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --glow: 0 0 40px rgba(229, 196, 122, 0.18);
+  --orb1: rgba(229, 196, 122, 0.18);
+  --orb2: rgba(167, 118, 214, 0.14);
+  --orb3: rgba(94, 189, 158, 0.12);
+  --radius: 26px;
+}
+
+/* Blossom Silk (Light) */
+:root[data-pal="blossom"] {
+  color-scheme: light;
+  --bg: #fdf6fb;
+  --bg1: #ffe4ef;
+  --bg2: #f4ecff;
+  --bg3: #e0f5ef;
+  --card: rgba(255, 255, 255, 0.72);
+  --card-strong: rgba(255, 255, 255, 0.94);
+  --solid: #ffffff;
+  --line: rgba(140, 98, 168, 0.2);
+  --line-strong: rgba(140, 98, 168, 0.42);
+  --gold: #7a4f9e;
+  --gold-2: #c9689a;
+  --em: #5bb896;
+  --accent: linear-gradient(135deg, #f3a6c8 0%, #c69ae8 100%);
+  --accent-text: #2e1d3b;
+  --text: #32263f;
+  --mute: #766885;
+  --t1: #fff1f7;
+  --t2: #f5f0ff;
+  --t3: #ebf8f4;
+  --done-bg: #c6f1df;
+  --done-border: #49a884;
+  --done-text: #154e39;
+  --shadow: 0 20px 50px rgba(102, 71, 130, 0.12);
+  --glow: 0 12px 36px rgba(154, 102, 189, 0.18);
+  --orb1: rgba(255, 182, 214, 0.45);
+  --orb2: rgba(196, 173, 255, 0.38);
+  --orb3: rgba(163, 232, 211, 0.36);
+}
+
+/* Royal Emerald (Dark) */
+:root[data-pal="emerald"] {
+  color-scheme: dark;
+  --bg: #071410;
+  --bg1: #0c261d;
+  --bg2: #071410;
+  --bg3: #10241f;
+  --card: rgba(13, 34, 27, 0.72);
+  --card-strong: rgba(15, 40, 32, 0.94);
+  --solid: #0f261e;
+  --line: rgba(218, 186, 114, 0.24);
+  --line-strong: rgba(218, 186, 114, 0.5);
+  --gold: #e4c377;
+  --gold-2: #fae5b2;
+  --em: #4dd0a1;
+  --accent: linear-gradient(135deg, #e4c377 0%, #bfa054 100%);
+  --accent-text: #091a14;
+  --text: #edf7f2;
+  --mute: #94b5a7;
+  --t1: rgba(228, 195, 119, 0.08);
+  --t2: rgba(77, 208, 161, 0.07);
+  --t3: rgba(255, 255, 255, 0.04);
+  --done-bg: rgba(77, 208, 161, 0.24);
+  --done-border: #4dd0a1;
+  --done-text: #d0ffec;
+  --orb1: rgba(45, 168, 126, 0.22);
+  --orb2: rgba(228, 195, 119, 0.15);
+  --orb3: rgba(22, 117, 94, 0.24);
+}
+
+/* Midnight Velvet (Dark) */
+:root[data-pal="midnight"] {
+  color-scheme: dark;
+  --bg: #0d1024;
+  --bg1: #1c224a;
+  --bg2: #0d1024;
+  --bg3: #251942;
+  --card: rgba(24, 29, 64, 0.72);
+  --card-strong: rgba(28, 34, 74, 0.94);
+  --solid: #1a1f44;
+  --line: rgba(196, 181, 253, 0.22);
+  --line-strong: rgba(196, 181, 253, 0.45);
+  --gold: #d2c2ff;
+  --gold-2: #f5b8da;
+  --em: #7cd8be;
+  --accent: linear-gradient(135deg, #d2c2ff 0%, #f5b8da 100%);
+  --accent-text: #15142b;
+  --text: #f3f1ff;
+  --mute: #a6abd4;
+  --t1: rgba(210, 194, 255, 0.09);
+  --t2: rgba(245, 184, 218, 0.08);
+  --t3: rgba(124, 216, 190, 0.08);
+  --done-bg: rgba(124, 216, 190, 0.22);
+  --done-border: #7cd8be;
+  --done-text: #d6fff2;
+  --orb1: rgba(139, 120, 255, 0.24);
+  --orb2: rgba(245, 152, 204, 0.16);
+  --orb3: rgba(91, 184, 224, 0.15);
+}
+
+/* Sage Botanical (Light) */
+:root[data-pal="sage"] {
+  color-scheme: light;
+  --bg: #f4f6f0;
+  --bg1: #e4ede0;
+  --bg2: #f7f4e9;
+  --bg3: #dbe8de;
+  --card: rgba(255, 255, 255, 0.74);
+  --card-strong: rgba(255, 255, 255, 0.95);
+  --solid: #ffffff;
+  --line: rgba(71, 104, 77, 0.2);
+  --line-strong: rgba(71, 104, 77, 0.42);
+  --gold: #3f5e45;
+  --gold-2: #8a7342;
+  --em: #5c9973;
+  --accent: linear-gradient(135deg, #8fb393 0%, #5e8465 100%);
+  --accent-text: #ffffff;
+  --text: #223026;
+  --mute: #617365;
+  --t1: #eef5ea;
+  --t2: #f7f3e4;
+  --t3: #e6f0ea;
+  --done-bg: #cde8d5;
+  --done-border: #4a8a60;
+  --done-text: #164026;
+  --shadow: 0 20px 50px rgba(49, 74, 54, 0.1);
+  --orb1: rgba(164, 201, 168, 0.42);
+  --orb2: rgba(235, 221, 178, 0.42);
+  --orb3: rgba(154, 199, 182, 0.35);
+}
+
+/* Rose Quartz Noir (Dark) */
+:root[data-pal="rosegold"] {
+  color-scheme: dark;
+  --bg: #140c11;
+  --bg1: #291520;
+  --bg2: #140c11;
+  --bg3: #22141a;
+  --card: rgba(38, 22, 31, 0.74);
+  --card-strong: rgba(46, 26, 37, 0.95);
+  --solid: #24141d;
+  --line: rgba(238, 178, 188, 0.24);
+  --line-strong: rgba(238, 178, 188, 0.48);
+  --gold: #f0b6bf;
+  --gold-2: #f9d8c4;
+  --em: #8fd3b6;
+  --accent: linear-gradient(135deg, #f0b6bf 0%, #d48998 100%);
+  --accent-text: #240d15;
+  --text: #fdf2f4;
+  --mute: #bda0a7;
+  --t1: rgba(240, 182, 191, 0.09);
+  --t2: rgba(249, 216, 196, 0.07);
+  --t3: rgba(255, 255, 255, 0.04);
+  --done-bg: rgba(143, 211, 182, 0.22);
+  --done-border: #76c9a7;
+  --done-text: #d6fff0;
+  --orb1: rgba(235, 145, 166, 0.22);
+  --orb2: rgba(245, 196, 166, 0.15);
+  --orb3: rgba(173, 95, 134, 0.2);
+}
+
+/* Ocean Pearl (Light) */
+:root[data-pal="ocean"] {
+  color-scheme: light;
+  --bg: #eff7fb;
+  --bg1: #d8eef9;
+  --bg2: #f0f6ff;
+  --bg3: #d8f2ee;
+  --card: rgba(255, 255, 255, 0.74);
+  --card-strong: rgba(255, 255, 255, 0.95);
+  --solid: #ffffff;
+  --line: rgba(31, 100, 128, 0.2);
+  --line-strong: rgba(31, 100, 128, 0.42);
+  --gold: #1c5f7a;
+  --gold-2: #3a8da8;
+  --em: #39a896;
+  --accent: linear-gradient(135deg, #75c3de 0%, #3d8eb0 100%);
+  --accent-text: #ffffff;
+  --text: #18303d;
+  --mute: #587584;
+  --t1: #e8f6fc;
+  --t2: #eef2ff;
+  --t3: #e3f7f4;
+  --done-bg: #c6efe7;
+  --done-border: #39a896;
+  --done-text: #11473f;
+  --shadow: 0 20px 50px rgba(24, 72, 97, 0.1);
+  --orb1: rgba(133, 208, 240, 0.4);
+  --orb2: rgba(167, 196, 255, 0.36);
+  --orb3: rgba(135, 224, 212, 0.35);
+}
+
+/* Sunset Peach (Light) */
+:root[data-pal="peach"] {
+  color-scheme: light;
+  --bg: #fff8f2;
+  --bg1: #ffe2cf;
+  --bg2: #fff4df;
+  --bg3: #ffe1e5;
+  --card: rgba(255, 255, 255, 0.76);
+  --card-strong: rgba(255, 255, 255, 0.95);
+  --solid: #ffffff;
+  --line: rgba(158, 86, 48, 0.2);
+  --line-strong: rgba(158, 86, 48, 0.42);
+  --gold: #9a4f2d;
+  --gold-2: #d47c55;
+  --em: #5ca686;
+  --accent: linear-gradient(135deg, #f7b08a 0%, #e08264 100%);
+  --accent-text: #2e150b;
+  --text: #3a2319;
+  --mute: #806154;
+  --t1: #fff0e5;
+  --t2: #fff7e2;
+  --t3: #ffecef;
+  --done-bg: #ccefd9;
+  --done-border: #4ea17c;
+  --done-text: #164731;
+  --shadow: 0 20px 50px rgba(154, 79, 45, 0.1);
+  --orb1: rgba(255, 191, 148, 0.45);
+  --orb2: rgba(255, 224, 158, 0.42);
+  --orb3: rgba(255, 182, 195, 0.36);
+}
+
+/* ==================== RESET & BASE ==================== */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(155deg, var(--bg1), var(--bg2) 48%, var(--bg3)) fixed var(--bg);
+  color: var(--text);
+  font: 15px/1.55 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ==================== AESTHETIC BACKGROUNDS LAYER ==================== */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+}
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  will-change: transform;
+}
+.bg-orb.o1 { width: 52vw; height: 52vw; max-width: 620px; max-height: 620px; top: -12%; left: -10%; background: var(--orb1); animation: float1 18s ease-in-out infinite alternate; }
+.bg-orb.o2 { width: 48vw; height: 48vw; max-width: 560px; max-height: 560px; bottom: -14%; right: -8%; background: var(--orb2); animation: float2 22s ease-in-out infinite alternate; }
+.bg-orb.o3 { width: 38vw; height: 38vw; max-width: 440px; max-height: 440px; top: 38%; left: 50%; background: var(--orb3); animation: float3 25s ease-in-out infinite alternate; }
+@keyframes float1 { to { transform: translate(12%, 14%) scale(1.12); } }
+@keyframes float2 { to { transform: translate(-14%, -10%) scale(1.15); } }
+@keyframes float3 { to { transform: translate(-18%, 12%) scale(0.9); } }
+
+:root[data-bg="aurora"] .bg-orb { opacity: 1; }
+:root[data-bg="bokeh"] .bg-orb { opacity: 0.85; filter: blur(45px); }
+
+#bg-pattern {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+:root[data-bg="stars"] #bg-pattern {
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 22%, var(--gold) 60%, transparent 100%),
+    radial-gradient(1px 1px at 42% 12%, var(--gold-2) 60%, transparent 100%),
+    radial-gradient(2px 2px at 78% 18%, var(--gold) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 26% 64%, var(--gold-2) 60%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 66% 52%, var(--gold) 55%, transparent 100%),
+    radial-gradient(2px 2px at 88% 74%, var(--gold-2) 55%, transparent 100%),
+    radial-gradient(1px 1px at 10% 88%, var(--gold) 60%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 52% 84%, var(--gold-2) 60%, transparent 100%);
+  background-size: 320px 320px;
+  opacity: 0.65;
+  animation: twinkle 8s ease-in-out infinite alternate;
+}
+@keyframes twinkle { from { opacity: 0.4; } to { opacity: 0.85; } }
+
+:root[data-bg="grid"] #bg-pattern {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  opacity: 0.35;
+  mask-image: radial-gradient(circle at 50% 35%, #000 35%, transparent 90%);
+}
+
+:root[data-bg="silk"] #bg-pattern {
+  background:
+    repeating-radial-gradient(circle at 0% 0%, transparent 0, transparent 38px, var(--line) 39px, transparent 40px),
+    repeating-radial-gradient(circle at 100% 100%, transparent 0, transparent 48px, var(--line) 49px, transparent 50px);
+  opacity: 0.35;
+}
+
+:root[data-bg="minimal"] #bg-pattern {
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: 0.35;
+}
+
+/* ==================== TYPOGRAPHY & LAYOUT ==================== */
+h1, h2, h3, .serif {
+  font-family: 'Fraunces', 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.mute { color: var(--mute); font-size: 0.86rem; }
+
+/* Top Luxury Header */
+header.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 1080px;
+  margin: auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-text);
+  display: grid;
+  place-items: center;
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: var(--glow);
+}
+.brand-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--gold), var(--gold-2), var(--gold));
+  background-size: 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 7s linear infinite;
+}
+@keyframes shine { to { background-position: 200%; } }
+.brand-sub { font-size: 0.72rem; color: var(--mute); letter-spacing: 0.08em; text-transform: uppercase; }
+
+.top-nav {
+  display: none;
+  gap: 6px;
+  background: var(--t2);
+  padding: 4px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+}
+.top-nav button {
+  border: none;
+  background: transparent;
+  color: var(--mute);
+  padding: 8px 14px;
+  border-radius: 99px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.top-nav button.active {
+  background: var(--accent);
+  color: var(--accent-text);
+  box-shadow: var(--glow);
+}
+@media (min-width: 860px) {
+  .top-nav { display: flex; }
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: var(--t2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.2s;
+}
+.icon-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
+
+/* Main Container */
+main {
+  max-width: 1020px;
+  margin: auto;
+  padding: 20px 14px 40px;
+}
+
+/* Hero Strip */
+.hero-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 22px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+.hero-greet h1 {
+  font-size: clamp(1.55rem, 3.6vw, 2.25rem);
+  color: var(--gold);
+  line-height: 1.15;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 6px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: var(--t1);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+.mood-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--t2);
+  padding: 6px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+}
+.mood-bar button {
+  background: transparent;
+  border: none;
+  padding: 4px 7px;
+  font-size: 1.1rem;
+  border-radius: 99px;
+  opacity: 0.55;
+  transition: all 0.2s;
+}
+.mood-bar button.active, .mood-bar button:hover {
+  opacity: 1;
+  transform: scale(1.18);
+  background: var(--t1);
+}
+
+/* Luxury Quote Banner */
+.quote-banner {
+  position: relative;
+  text-align: center;
+  padding: 16px 22px;
+  border-radius: 20px;
+  background: var(--t1);
+  border: 1px solid var(--line);
+  margin-bottom: 18px;
+  cursor: pointer;
+}
+.quote-banner p {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.28rem;
+  font-style: italic;
+  color: var(--text);
+}
+.quote-banner small {
+  display: block;
+  margin-top: 4px;
+  color: var(--gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Page Sections (Tabs) */
+.page { display: none; animation: pageIn 0.35s ease; }
+.page.active { display: block; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Cards / Sections */
+section.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-top: 16px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+section.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.45;
+  pointer-events: none;
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.card-head h2 {
+  font-size: 1.3rem;
+  color: var(--gold);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 780px) {
+  .grid-2 { grid-template-columns: 1.1fr 0.9fr; }
+}
+
+/* Form Controls & Buttons */
+button, input, select, textarea {
+  font: inherit;
+  color: var(--text);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--solid);
+  padding: 11px 14px;
+  transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(229, 196, 122, 0.18);
+}
+button {
+  cursor: pointer;
+  font-weight: 600;
+}
+button:active { transform: scale(0.97); }
+button.go {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: transparent;
+  box-shadow: var(--glow);
+}
+button.ghost {
+  background: var(--t2);
+  border: 1px solid var(--line);
+}
+button.danger {
+  background: rgba(235, 87, 87, 0.14);
+  border-color: rgba(235, 87, 87, 0.4);
+  color: #ff8c8c;
+}
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.row > input, .row > select { flex: 1; min-width: 120px; }
+
+/* ==================== SAVINGS VAULT ==================== */
+.vault-visual {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+  gap: 20px;
+  padding: 10px 0;
+}
+.ring {
+  width: 224px;
+  height: 224px;
+  border-radius: 50%;
+  background: conic-gradient(var(--gold) calc(var(--p, 0) * 1%), var(--t2) 0);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--glow);
+  position: relative;
+}
+.ring > div {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: var(--solid);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border: 1px solid var(--line);
+}
+.ring b { font: 700 2rem 'Fraunces', serif; color: var(--gold); }
+#jar {
+  width: 112px;
+  height: 148px;
+  border: 3px solid var(--line-strong);
+  border-radius: 18px 18px 36px 36px;
+  position: relative;
+  overflow: hidden;
+  background: var(--t2);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.15);
+}
+#jar::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 14px; right: 14px; height: 8px;
+  border-bottom: 2px solid var(--line-strong);
+}
+#jar i {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  background: linear-gradient(180deg, var(--gold-2), var(--gold));
+  transition: height 1s cubic-bezier(.2,.8,.2,1);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+@media (max-width: 520px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+.stats > div {
+  background: var(--t2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 12px 8px;
+  text-align: center;
+}
+.stats b { display: block; font-size: 1.12rem; color: var(--gold); font-family: 'Fraunces', serif; }
+.stats span { font-size: 0.78rem; color: var(--mute); }
+
+#grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+  gap: 7px;
+  margin-top: 14px;
+  max-height: 440px;
+  overflow-y: auto;
+  padding: 4px;
+}
+#grid button {
+  height: 48px;
+  padding: 0;
+  font-size: 0.86rem;
+  background: var(--t1);
+  border: 1px solid var(--line);
+}
+#grid button:nth-child(3n+2) { background: var(--t2); }
+#grid button:nth-child(3n) { background: var(--t3); }
+#grid button.on {
+  background: var(--done-bg);
+  border-color: var(--done-border);
+  color: var(--done-text);
+}
+#grid button.on::after { content: " ✓"; font-size: 0.75rem; }
+#grid button.hit { outline: 3px solid var(--gold); transform: scale(1.1); z-index: 2; }
+#grid.pending .on, #grid.done button:not(.on) { display: none; }
+
+#chart {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 6px;
+  height: 155px;
+  align-items: end;
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--mute);
+}
+#chart i {
+  display: block;
+  background: linear-gradient(180deg, var(--gold), var(--em));
+  border-radius: 6px 6px 2px 2px;
+  min-height: 4px;
+  transition: height 0.5s ease;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 6px 13px;
+  margin: 4px;
+  font-size: 0.82rem;
+  opacity: 0.42;
+}
+.chip.got {
+  opacity: 1;
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+ul.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 280px;
+  overflow-y: auto;
+}
+ul.list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--line);
+}
+ul.list li:last-child { border-bottom: none; }
+ul.list li button { padding: 6px 11px; font-size: 0.8rem; }
+
+/* ==================== 2027 RESOLUTIONS (QUOTE CARDS) ==================== */
+.res-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.res-card {
+  position: relative;
+  padding: 20px 18px 16px;
+  border-radius: 22px;
+  background: var(--t2);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+.res-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+.res-card.done {
+  background: var(--done-bg);
+  border-color: var(--done-border);
+}
+.res-card .res-quote {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.24rem;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--text);
+}
+.res-card.done .res-quote { text-decoration: line-through; opacity: 0.8; }
+.res-card .res-sub { font-size: 0.82rem; color: var(--mute); }
+.res-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: var(--t1);
+  border: 1px solid var(--line);
+  color: var(--gold);
+  font-weight: 700;
+}
+.progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--t2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  margin-top: 8px;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 99px;
+  transition: width 0.5s ease;
+}
+
+/* ==================== FOCUS (POMODORO & STOPWATCH) ==================== */
+.focus-stage {
+  text-align: center;
+  padding: 28px 18px;
+  border-radius: 28px;
+  background: radial-gradient(circle at 50% 0%, var(--t1), transparent 70%), var(--t2);
+  border: 1px solid var(--line-strong);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), var(--shadow);
+  cursor: pointer;
+  position: relative;
+}
+.focus-stage:hover { border-color: var(--gold); }
+.focus-digits {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(3.4rem, 12vw, 6.2rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--gold);
+  text-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 30px var(--orb1);
+  margin: 14px 0;
+  user-select: none;
+}
+.mode-tabs {
+  display: inline-flex;
+  background: var(--solid);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 4px;
+  gap: 4px;
+}
+.mode-tabs button {
+  border: none;
+  background: transparent;
+  padding: 7px 14px;
+  border-radius: 99px;
+  font-size: 0.82rem;
+  color: var(--mute);
+}
+.mode-tabs button.active {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+/* FULLSCREEN AESTHETIC CLOCK OVERLAY */
+#focus-fs {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(circle at 50% 45%, #1c1724 0%, #070609 75%);
+  color: #f7f2e8;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  text-align: center;
+}
+#focus-fs.open { display: flex; animation: fadeIn 0.35s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.fs-glow {
+  position: absolute;
+  width: 65vw;
+  height: 65vw;
+  max-width: 720px;
+  max-height: 720px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--orb1), transparent 68%);
+  filter: blur(60px);
+  pointer-events: none;
+  animation: breathe 6s ease-in-out infinite alternate;
+}
+@keyframes breathe { from { transform: scale(0.92); opacity: 0.65; } to { transform: scale(1.1); opacity: 1; } }
+.fs-clock-box {
+  position: relative;
+  z-index: 2;
+  padding: clamp(24px, 5vw, 56px) clamp(28px, 7vw, 84px);
+  border-radius: 40px;
+  background: rgba(18, 16, 22, 0.72);
+  border: 1px solid rgba(229, 196, 122, 0.28);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.85), 0 0 80px rgba(229, 196, 122, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(24px);
+}
+.fs-digits {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(4.6rem, 20vw, 13.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  color: #f8e4b0;
+  text-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 50px rgba(229, 196, 122, 0.25);
+  margin: 12px 0;
+}
+.fs-goal-label {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.2rem, 3vw, 1.9rem);
+  font-style: italic;
+  color: #e5c47a;
+  margin-bottom: 10px;
+}
+.fs-controls {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 32px;
+}
+.fs-controls button {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f7f2e8;
+  border: 1px solid rgba(229, 196, 122, 0.3);
+  padding: 12px 22px;
+  border-radius: 99px;
+}
+.fs-controls button.go {
+  background: linear-gradient(135deg, #e5c47a, #c89b45);
+  color: #161108;
+}
+
+/* ==================== TIMETABLE PLANNER ==================== */
+.day-pills {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+.day-pills button {
+  padding: 8px 14px;
+  border-radius: 99px;
+  font-size: 0.82rem;
+  background: var(--t2);
+  white-space: nowrap;
+}
+.day-pills button.active {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: transparent;
+}
+.slot-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--t2);
+  border: 1px solid var(--line);
+  margin-top: 10px;
+  border-left: 4px solid var(--gold);
+}
+.slot-item.done { opacity: 0.6; border-left-color: var(--em); }
+.slot-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--gold);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ==================== PERSONAL DIARY ==================== */
+.diary-paper {
+  background: var(--t2);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 18px;
+}
+.diary-paper textarea {
+  width: 100%;
+  min-height: 220px;
+  background: transparent;
+  border: none;
+  resize: vertical;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.28rem;
+  line-height: 1.7;
+  padding: 8px 2px;
+}
+.diary-paper textarea:focus { box-shadow: none; }
+.diary-entry-card {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--t2);
+  border: 1px solid var(--line);
+  margin-top: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.diary-entry-card:hover { border-color: var(--gold); }
+
+/* ==================== INTERACTIVE CALENDAR ==================== */
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 12px;
+}
+.cal-dow {
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--mute);
+  text-transform: uppercase;
+  padding: 6px 0;
+}
+.cal-cell {
+  aspect-ratio: 1 / 1;
+  min-height: 46px;
+  padding: 6px 4px;
+  border-radius: 14px;
+  background: var(--t2);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cal-cell:hover { border-color: var(--gold); }
+.cal-cell.selected {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: transparent;
+  box-shadow: var(--glow);
+}
+.cal-cell.today { outline: 2px solid var(--gold); }
+.cal-dots { display: flex; gap: 3px; height: 6px; }
+.cal-dots i { width: 5px; height: 5px; border-radius: 50%; display: block; }
+.dot-save { background: #59b994; }
+.dot-diary { background: #e5c47a; }
+.dot-focus { background: #a78bfa; }
+.dot-event { background: #f472b6; }
+.cal-cell.selected .cal-dots i { background: var(--accent-text); }
+
+/* ==================== BOTTOM DOCK (MOBILE) ==================== */
+nav.dock {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  max-width: 640px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  padding: 6px;
+  border-radius: 24px;
+  background: var(--card-strong);
+  border: 1px solid var(--line-strong);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+nav.dock button {
+  border: none;
+  background: transparent;
+  color: var(--mute);
+  padding: 8px 2px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+nav.dock button span.ico { font-size: 1.15rem; line-height: 1; }
+nav.dock button.active {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+@media (min-width: 860px) {
+  nav.dock { display: none; }
+  body { padding-bottom: 40px; }
+}
+
+/* ==================== WELCOME SCREEN & DIALOGS ==================== */
+#welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 30%, var(--bg1), var(--bg2) 65%, var(--bg3));
+}
+#welcome[hidden] { display: none; }
+.welcome-card {
+  max-width: 440px;
+  padding: 36px 28px;
+  border-radius: 32px;
+  background: var(--card-strong);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow), var(--glow);
+  backdrop-filter: blur(24px);
+}
+.welcome-card h1 {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  margin: 12px 0;
+  background: linear-gradient(90deg, var(--gold), var(--gold-2), var(--gold));
+  background-size: 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite;
+}
+
+dialog {
+  background: var(--card-strong);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 26px;
+  width: min(92vw, 460px);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(24px);
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.62); backdrop-filter: blur(6px); }
+dialog select, dialog textarea, dialog input { width: 100%; margin: 8px 0; }
+
+/* Theme & Background Studio Swatches */
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 10px 0 16px;
+}
+.swatch-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--t2);
+  border: 1px solid var(--line);
+  text-align: left;
+  font-size: 0.84rem;
+}
+.swatch-btn.active { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+.swatch-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+#toast {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  background: var(--accent);
+  color: var(--accent-text);
+  border-radius: 99px;
+  padding: 11px 22px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+  display: none;
+  z-index: 10000;
+  white-space: nowrap;
+  max-width: 92vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.coin {
+  position: fixed;
+  top: -20px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: fall 2.4s linear forwards;
+  pointer-events: none;
+  z-index: 10001;
+}
+@keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .coin { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- Aesthetic Background Layers -->
+<div id="bg-canvas" aria-hidden="true">
+  <div class="bg-orb o1"></div>
+  <div class="bg-orb o2"></div>
+  <div class="bg-orb o3"></div>
+</div>
+<div id="bg-pattern" aria-hidden="true"></div>
+
+<!-- Luxury Welcome Overlay -->
+<div id="welcome">
+  <div class="welcome-card">
+    <p class="pill" style="margin:auto">🎁 A New Year Gift from Kavya</p>
+    <h1>2027 Atelier</h1>
+    <p class="mute" style="margin-bottom:18px">365-Day Savings Vault · Resolutions · Deep Focus Clock · Timetable · Personal Diary · 2027 Calendar</p>
+    <button class="go" id="enter" style="width:100%;padding:14px;font-size:1rem">Continue with Google</button>
+    <p class="mute" style="font-size:0.78rem;margin-top:14px">Your savings, diary & plans stay private to your account. The site owner can see your name, email, and last active time.</p>
+  </div>
+</div>
+
+<!-- Top Luxury Navigation -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">27</div>
+      <div>
+        <div class="brand-title">2027 Atelier</div>
+        <div class="brand-sub" id="sync">Private Suite</div>
+      </div>
+    </div>
+    <nav class="top-nav" aria-label="Main navigation">
+      <button class="active" data-tab="vault">💎 Vault</button>
+      <button data-tab="resolutions">✨ Resolutions</button>
+      <button data-tab="focus">⏱️ Focus</button>
+      <button data-tab="planner">🗓️ Timetable</button>
+      <button data-tab="diary">📖 Diary</button>
+      <button data-tab="calendar">📅 Calendar</button>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="openStudio" title="Themes & Backgrounds" aria-label="Themes and Backgrounds">🎨</button>
+      <button class="icon-btn" id="sound" title="Toggle Sound" aria-label="Toggle Sound">🔔</button>
+      <button class="icon-btn" id="card" title="Luxury Poster" aria-label="Download Poster">✨</button>
+    </div>
+  </div>
+</header>
+
 <main>
-<h1>2027 Savings Challenge</h1>
-<p class="mute" style="text-align:center">1 Jan to 31 Dec. One box a day, any amount you like.</p>
-<p id="quote"></p>
-<p id="count"></p>
-<p id="demo" class="mute" style="text-align:center" hidden>✨ Warm-up days: fresh start on 1 January <button id="reset" style="padding:3px 10px">Reset</button></p>
-<p style="text-align:center"><b id="hello"></b><br><small class="mute" id="sync"></small></p>
-<div class="row" style="justify-content:center"><select id="pal" aria-label="Theme"><option value="">🌸 Blossom</option><option value="sage">🌿 Sage</option><option value="ocean">🌊 Ocean</option><option value="lavender">💜 Lavender</option><option value="peach">🍑 Peach</option><option value="midnight">🌙 Midnight</option><option value="royal">👑 Royal Gold</option></select><button id="share">Share progress</button><button id="card">✨ Poster</button><button id="sound"></button></div>
-<section><h2>My 2027 dream</h2><div class="row"><input id="dream" maxlength="60" placeholder="e.g. new phone, a trip" aria-label="My dream"></div></section>
-<section>
- <div class="ring" id="ring"><div><b id="total"></b><span class="mute">saved of ₹66,795</span><span id="pct"></span></div></div>
- <p id="next"></p>
- <div id="jar" role="img" aria-label="Savings jar"><i></i></div>
- <p id="rank"></p>
- <div class="stats">
-  <div><b id="left"></b><span>remaining</span></div>
-  <div><b id="days"></b><span>days completed</span></div>
-  <div><b id="streak"></b><span>day streak</span></div>
-  <div><b id="best"></b><span>best streak</span></div>
-  <div><b id="dleft"></b><span>days left in 2027</span></div>
-  <div><b id="avg"></b><span>average per tick</span></div>
- </div>
-</section>
-<section>
- <h2>Pick today’s amount</h2>
- <div class="row"><input id="q" type="number" min="1" max="365" inputmode="numeric" placeholder="Type amount, e.g. 200" aria-label="Amount"><button id="find" class="go">Find</button><button id="rand">Suggest a number</button></div>
- <div class="row" style="margin-top:8px"><select id="filter" aria-label="Show boxes"><option value="">All boxes</option><option value="pending">Not ticked</option><option value="done">Ticked</option></select></div>
- <div class="row" style="margin-top:8px"><select id="tier" aria-label="Suggestion range"><option value="1,365">Suggest: any amount</option><option value="1,100">Easy ₹1–100</option><option value="101,250">Medium ₹101–250</option><option value="251,365">Boost ₹251–365</option></select><label><input type="checkbox" id="multi"> More than one tick a day</label></div>
- <div id="grid"></div>
-</section>
-<section><h2>Month by month</h2><div id="chart"></div></section>
-<section><h2>Badges</h2><div id="badges"></div></section>
-<section id="friends" hidden><h2>Friends using this</h2><ul id="members"></ul></section>
-<section><h2>Questions or ideas?</h2><textarea id="msg" rows="3" maxlength="1000" style="width:100%" aria-label="Your message"></textarea><div class="row"><button class="go" id="send">Send message</button><button id="out">Sign out</button></div></section>
-<section id="inbox" hidden><h2>Messages</h2><ul id="msgs"></ul></section>
-<section><h2>History</h2><ul id="hist"></ul></section>
-<section><h2>Backup</h2><div class="row"><button id="csv">Download Excel (CSV)</button><button id="clear">Reset all</button><button id="exp">Export backup</button><button id="imp">Import backup</button></div></section>
+  <!-- Hero Greeting & Mood Bar -->
+  <div class="hero-strip">
+    <div class="hero-greet">
+      <h1 id="hello">Welcome to 2027</h1>
+      <div class="hero-meta">
+        <span class="pill" id="count">🎆 2027 Ready</span>
+        <span class="pill" id="rankBadge">🥉 Bronze Saver</span>
+        <span class="pill" id="demo" hidden>✨ Warm-up mode <button id="reset" style="padding:2px 8px;margin-left:4px;font-size:0.72rem">Reset</button></span>
+      </div>
+    </div>
+    <div>
+      <div class="mute" style="font-size:0.74rem;margin-bottom:4px;text-align:right">Today’s Vibe</div>
+      <div class="mood-bar" id="moodBar" role="group" aria-label="Today's mood">
+        <button data-mood="✨" title="Radiant">✨</button>
+        <button data-mood="🌿" title="Calm">🌿</button>
+        <button data-mood="🔥" title="Driven">🔥</button>
+        <button data-mood="💭" title="Reflective">💭</button>
+        <button data-mood="🌧️" title="Quiet">🌧️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily Luxury Quote (Tap to cycle) -->
+  <div class="quote-banner" id="quoteBanner" title="Tap for next quote">
+    <p id="quote">“Small amounts saved daily build empires quietly.”</p>
+    <small>Tap for daily inspiration</small>
+  </div>
+
+  <!-- ==================== PAGE 1: SAVINGS VAULT ==================== -->
+  <div class="page active" id="page-vault">
+    <section class="card">
+      <div class="card-head">
+        <h2>My 2027 Dream</h2>
+        <button class="ghost" id="share" style="padding:7px 13px;font-size:0.82rem">Share Progress</button>
+      </div>
+      <div class="row">
+        <input id="dream" maxlength="70" placeholder="e.g. MacBook, Bali trip, Emergency Fund, Gold..." aria-label="My 2027 dream">
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="vault-visual">
+        <div class="ring" id="ring">
+          <div>
+            <b id="total">₹0</b>
+            <span class="mute">of ₹66,795</span>
+            <span id="pct" style="font-weight:700;color:var(--em)">0.0%</span>
+          </div>
+        </div>
+        <div style="text-align:center">
+          <div id="jar" role="img" aria-label="Liquid gold savings jar"><i></i></div>
+          <p id="rank" style="font-weight:700;margin:8px 0 2px"></p>
+          <p id="next" class="mute" style="margin:0"></p>
+        </div>
+      </div>
+      <div class="stats">
+        <div><b id="left">₹66,795</b><span>remaining</span></div>
+        <div><b id="days">0/365</b><span>days completed</span></div>
+        <div><b id="streak">0</b><span>day streak</span></div>
+        <div><b id="best">0</b><span>best streak</span></div>
+        <div><b id="dleft">365</b><span>days left in 2027</span></div>
+        <div><b id="avg">₹0</b><span>avg per tick</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Pick Today’s Amount</h2>
+        <label class="mute" style="display:flex;align-items:center;gap:6px;cursor:pointer">
+          <input type="checkbox" id="multi" style="width:auto"> Multiple ticks/day
+        </label>
+      </div>
+      <div class="row">
+        <input id="q" type="number" min="1" max="365" inputmode="numeric" placeholder="Type ₹1–365" aria-label="Amount">
+        <button id="find" class="go">Find</button>
+        <button id="rand" class="ghost">🎲 Suggest</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <select id="filter" aria-label="Filter boxes">
+          <option value="">All 365 boxes</option>
+          <option value="pending">Not ticked</option>
+          <option value="done">Ticked</option>
+        </select>
+        <select id="tier" aria-label="Suggestion range">
+          <option value="1,365">Suggest: Any (₹1–365)</option>
+          <option value="1,100">Easy (₹1–100)</option>
+          <option value="101,250">Medium (₹101–250)</option>
+          <option value="251,365">Boost (₹251–365)</option>
+        </select>
+      </div>
+      <div id="grid"></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <div class="card-head"><h2>Month by Month</h2></div>
+        <div id="chart"></div>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2>Milestones & Badges</h2></div>
+        <div id="badges"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head"><h2>Savings History</h2></div>
+      <ul class="list" id="hist"></ul>
+    </section>
+
+    <!-- Quick Interactive Calendar Preview right after contents -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Quick 2027 Calendar Jump</h2>
+        <button class="go" data-tab-jump="calendar" style="padding:7px 14px;font-size:0.82rem">Open Full Calendar →</button>
+      </div>
+      <p class="mute" style="margin:0 0 8px">Select any date in the Calendar tab to view your savings, diary entries, focus sessions, and custom events for that day.</p>
+    </section>
+
+    <section class="card" id="friends" hidden>
+      <div class="card-head"><h2>Friends Using This</h2></div>
+      <ul class="list" id="members"></ul>
+    </section>
+
+    <section class="card" id="inbox" hidden>
+      <div class="card-head"><h2>Messages Inbox</h2></div>
+      <ul class="list" id="msgs"></ul>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Questions, Ideas & Account</h2></div>
+      <textarea id="msg" rows="3" maxlength="1000" style="width:100%" placeholder="Write a note or feedback for Kavya..." aria-label="Your message"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="go" id="send">Send Message</button>
+        <button class="ghost" id="csv">Download CSV</button>
+        <button class="ghost" id="exp">Export Backup</button>
+        <button class="ghost" id="imp">Import Backup</button>
+        <button class="danger" id="clear">Reset Ticks</button>
+        <button class="ghost" id="out">Sign Out</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== PAGE 2: 2027 RESOLUTIONS ==================== -->
+  <div class="page" id="page-resolutions">
+    <section class="card">
+      <div class="card-head">
+        <h2>2027 Resolutions & Affirmations</h2>
+        <span class="pill" id="resSummary">0 / 0 Completed</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="resBar" style="width:0%"></div></div>
+      <div class="row" style="margin-top:14px">
+        <input id="resInput" maxlength="120" placeholder="Write a 2027 resolution (e.g. Read 12 books, Run 5K)..." aria-label="Resolution">
+        <select id="resCat" style="flex:0 1 150px" aria-label="Category">
+          <option value="Wealth">💎 Wealth</option>
+          <option value="Health">🌿 Health</option>
+          <option value="Career">🚀 Career</option>
+          <option value="Mindset">✨ Mindset</option>
+          <option value="Personal">🌸 Personal</option>
+        </select>
+        <button class="go" id="addRes">+ Add</button>
+      </div>
+      <div class="res-grid" id="resGrid"></div>
+    </section>
+  </div>
+
+  <!-- ==================== PAGE 3: FOCUS (POMODORO + STOPWATCH) ==================== -->
+  <div class="page" id="page-focus">
+    <section class="card">
+      <div class="card-head">
+        <h2>Deep Focus Studio</h2>
+        <div class="mode-tabs" role="tablist">
+          <button class="active" id="modePomo">Pomodoro</button>
+          <button id="modeStop">Stopwatch</button>
+        </div>
+      </div>
+
+      <!-- Aesthetic Clock Stage (Click to Expand to Fullscreen!) -->
+      <div class="focus-stage" id="focusStage" title="Click to open Fullscreen Aesthetic Clock">
+        <div class="mute" id="focusGoalDisplay" style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-style:italic;color:var(--gold)">
+          Tap a goal below or start focusing
+        </div>
+        <div class="focus-digits" id="focusDisplay">25:00</div>
+        <div class="mute" style="font-size:0.78rem">✨ Tap the clock for Cinema Fullscreen Mode</div>
+      </div>
+
+      <!-- Pomodoro Presets -->
+      <div class="row" id="pomoPresets" style="justify-content:center;margin-top:14px">
+        <button class="ghost preset-btn" data-min="25">25m Classic</button>
+        <button class="ghost preset-btn" data-min="50">50m Deep Work</button>
+        <button class="ghost preset-btn" data-min="15">15m Sprint</button>
+        <button class="ghost preset-btn" data-min="5">5m Break</button>
+        <input id="customMin" type="number" min="1" max="240" placeholder="Custom min" style="max-width:120px" aria-label="Custom minutes">
+        <button class="ghost" id="setCustomMin">Set</button>
+      </div>
+
+      <!-- Timer Controls -->
+      <div class="row" style="justify-content:center;margin-top:14px">
+        <button class="go" id="focusStart" style="min-width:120px">▶ Start</button>
+        <button class="ghost" id="focusReset">↺ Reset</button>
+        <button class="ghost" id="focusSaveLog">✓ Finish & Log</button>
+        <button class="ghost" id="openFsBtn">⛶ Fullscreen Clock</button>
+        <button class="ghost" id="ambientBtn">🎧 Ambient: Off</button>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <!-- Today's Focus Goals -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Today’s Focus Goals</h2>
+          <span class="mute" id="todayGoalsCount">0 done</span>
+        </div>
+        <div class="row">
+          <input id="goalInput" maxlength="90" placeholder="What will you conquer today?" aria-label="Today's goal">
+          <button class="go" id="addGoal">+ Add</button>
+        </div>
+        <ul class="list" id="goalList" style="margin-top:10px"></ul>
+      </section>
+
+      <!-- Focus Session History -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Focus History</h2>
+          <span class="pill" id="totalFocusBadge">0 mins total</span>
+        </div>
+        <ul class="list" id="focusHist"></ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 4: TIMETABLE PLANNER ==================== -->
+  <div class="page" id="page-planner">
+    <section class="card">
+      <div class="card-head">
+        <h2>Luxury Timetable Planner</h2>
+        <span class="mute" id="plannerSummary">Design your ideal day</span>
+      </div>
+      <div class="day-pills" id="dayPills">
+        <button data-day="Daily" class="active">✨ Daily Routine</button>
+        <button data-day="Mon">Mon</button>
+        <button data-day="Tue">Tue</button>
+        <button data-day="Wed">Wed</button>
+        <button data-day="Thu">Thu</button>
+        <button data-day="Fri">Fri</button>
+        <button data-day="Sat">Sat</button>
+        <button data-day="Sun">Sun</button>
+      </div>
+
+      <div class="row" style="margin-top:14px">
+        <input id="ttStart" type="time" value="07:00" style="flex:0 1 130px" aria-label="Start time">
+        <input id="ttEnd" type="time" value="08:00" style="flex:0 1 130px" aria-label="End time">
+        <input id="ttTitle" maxlength="80" placeholder="Activity (e.g. Deep Work, Skincare, Gym)" aria-label="Activity">
+        <select id="ttTag" style="flex:0 1 135px" aria-label="Tag">
+          <option value="Work">💼 Work</option>
+          <option value="Study">📚 Study</option>
+          <option value="Self-Care">🌸 Self-Care</option>
+          <option value="Fitness">⚡ Fitness</option>
+          <option value="Rest">🌙 Rest</option>
+        </select>
+        <button class="go" id="addSlot">+ Add Block</button>
+      </div>
+
+      <div id="slotList" style="margin-top:14px"></div>
+    </section>
+  </div>
+
+  <!-- ==================== PAGE 5: PERSONAL DIARY ==================== -->
+  <div class="page" id="page-diary">
+    <div class="grid-2">
+      <section class="card">
+        <div class="card-head">
+          <h2>Personal Diary</h2>
+          <input id="diaryDate" type="date" style="width:auto;padding:7px 12px" aria-label="Diary date">
+        </div>
+        <div class="row" style="margin-bottom:10px">
+          <input id="diaryTitle" maxlength="80" placeholder="Title of today’s page..." aria-label="Diary title">
+          <select id="diaryMood" style="flex:0 1 140px" aria-label="Diary mood">
+            <option value="✨ Radiant">✨ Radiant</option>
+            <option value="🌿 Calm">🌿 Calm</option>
+            <option value="🔥 Driven">🔥 Driven</option>
+            <option value="💭 Reflective">💭 Reflective</option>
+            <option value="🌧️ Heavy">🌧️ Heavy</option>
+          </select>
+        </div>
+        <div class="diary-paper">
+          <textarea id="diaryBody" placeholder="Dear Diary, today I am grateful for..."></textarea>
+          <div class="row" style="justify-content:space-between;margin-top:8px">
+            <span class="mute" id="diaryWords">0 words</span>
+            <div class="row">
+              <button class="ghost" id="diaryPromptBtn" style="padding:7px 12px;font-size:0.8rem">✨ Prompt</button>
+              <button class="go" id="saveDiary">Save Entry</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Past Pages</h2>
+          <span class="pill" id="diaryCount">0 entries</span>
+        </div>
+        <div id="diaryArchive" style="max-height:430px;overflow-y:auto"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 6: INTERACTIVE CALENDAR ==================== -->
+  <div class="page" id="page-calendar">
+    <div class="grid-2">
+      <section class="card">
+        <div class="card-head">
+          <h2 id="calMonthLabel">January 2027</h2>
+          <div class="row">
+            <button class="ghost" id="calPrev" style="padding:6px 12px">◀</button>
+            <button class="ghost" id="calTodayBtn" style="padding:6px 12px;font-size:0.8rem">Today</button>
+            <button class="ghost" id="calNext" style="padding:6px 12px">▶</button>
+          </div>
+        </div>
+        <div class="row" style="gap:12px;font-size:0.75rem;color:var(--mute);margin-bottom:6px">
+          <span><i class="dot-save" style="display:inline-block;width:7px;height:7px;border-radius:50%"></i> Savings</span>
+          <span><i class="dot-diary" style="display:inline-block;width:7px;height:7px;border-radius:50%"></i> Diary</span>
+          <span><i class="dot-focus" style="display:inline-block;width:7px;height:7px;border-radius:50%"></i> Focus</span>
+          <span><i class="dot-event" style="display:inline-block;width:7px;height:7px;border-radius:50%"></i> Event</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 id="calSelectedTitle">Select a Date</h2>
+          <span class="pill" id="calSelectedMood">No mood logged</span>
+        </div>
+        <div class="row" style="margin-bottom:12px">
+          <input id="calEventInput" maxlength="90" placeholder="Add reminder or event for this date..." aria-label="Calendar event">
+          <button class="go" id="addCalEvent">+ Add</button>
+        </div>
+        <div id="calDayDetails"></div>
+      </section>
+    </div>
+  </div>
 </main>
-<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+
+<!-- Mobile Bottom Navigation Dock -->
+<nav class="dock" aria-label="Mobile navigation">
+  <button class="active" data-tab="vault"><span class="ico">💎</span>Vault</button>
+  <button data-tab="resolutions"><span class="ico">✨</span>Goals</button>
+  <button data-tab="focus"><span class="ico">⏱️</span>Focus</button>
+  <button data-tab="planner"><span class="ico">🗓️</span>Plan</button>
+  <button data-tab="diary"><span class="ico">📖</span>Diary</button>
+  <button data-tab="calendar"><span class="ico">📅</span>Cal</button>
+</nav>
+
+<!-- FULLSCREEN AESTHETIC FOCUS CLOCK OVERLAY -->
+<div id="focus-fs" aria-hidden="true">
+  <div class="fs-glow"></div>
+  <div class="fs-clock-box">
+    <div class="fs-goal-label" id="fsGoalLabel">Deep Focus Session</div>
+    <div class="fs-digits" id="fsDigits">25:00</div>
+    <div class="mute" id="fsModeLabel" style="letter-spacing:0.18em;text-transform:uppercase;font-size:0.78rem">POMODORO</div>
+  </div>
+  <div class="fs-controls">
+    <button class="go" id="fsToggle">▶ Start</button>
+    <button id="fsAmbient">🎧 Ambient: Off</button>
+    <button id="fsFinish">✓ Finish & Log</button>
+    <button id="fsClose">✕ Exit Fullscreen</button>
+  </div>
+</div>
+
+<!-- Theme & Background Studio Dialog -->
+<dialog id="studioDlg">
+  <div class="card-head" style="margin-bottom:8px">
+    <h2>Aesthetic Studio</h2>
+    <button class="ghost" id="closeStudio" style="padding:5px 11px">✕</button>
+  </div>
+  <div class="mute" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.1em">Luxury Themes</div>
+  <div class="swatch-grid" id="themeSwatches">
+    <button class="swatch-btn" data-pal="obsidian"><span class="swatch-dot" style="background:linear-gradient(135deg,#0b0a0d,#e5c47a)"></span>Champagne Obsidian</button>
+    <button class="swatch-btn" data-pal="blossom"><span class="swatch-dot" style="background:linear-gradient(135deg,#ffe4ef,#7a4f9e)"></span>Blossom Silk</button>
+    <button class="swatch-btn" data-pal="emerald"><span class="swatch-dot" style="background:linear-gradient(135deg,#0c261d,#e4c377)"></span>Royal Emerald</button>
+    <button class="swatch-btn" data-pal="midnight"><span class="swatch-dot" style="background:linear-gradient(135deg,#1c224a,#d2c2ff)"></span>Midnight Velvet</button>
+    <button class="swatch-btn" data-pal="rosegold"><span class="swatch-dot" style="background:linear-gradient(135deg,#291520,#f0b6bf)"></span>Rose Quartz Noir</button>
+    <button class="swatch-btn" data-pal="sage"><span class="swatch-dot" style="background:linear-gradient(135deg,#e4ede0,#3f5e45)"></span>Sage Botanical</button>
+    <button class="swatch-btn" data-pal="ocean"><span class="swatch-dot" style="background:linear-gradient(135deg,#d8eef9,#1c5f7a)"></span>Ocean Pearl</button>
+    <button class="swatch-btn" data-pal="peach"><span class="swatch-dot" style="background:linear-gradient(135deg,#ffe2cf,#9a4f2d)"></span>Sunset Peach</button>
+  </div>
+  <div class="mute" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.1em">Aesthetic Backgrounds</div>
+  <div class="swatch-grid" id="bgSwatches">
+    <button class="swatch-btn" data-bg="aurora">🌌 Silk Aurora</button>
+    <button class="swatch-btn" data-bg="stars">✨ Starlight Dust</button>
+    <button class="swatch-btn" data-bg="bokeh">🫧 Dreamy Bokeh</button>
+    <button class="swatch-btn" data-bg="grid">📐 Atelier Grid</button>
+    <button class="swatch-btn" data-bg="silk">〰️ Velvet Waves</button>
+    <button class="swatch-btn" data-bg="minimal">🤍 Minimal Glass</button>
+  </div>
+</dialog>
+
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+
+<!-- Firebase SDKs -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script>
-// ===== Fill these 3 before deploying =====
-const firebaseConfig={apiKey:"AIzaSyBD-vZWAD5qWFSyg1efTxu11xmhQhIgEP4",authDomain:"savings-2027-9036f.firebaseapp.com",projectId:"savings-2027-9036f",appId:"1:1009490881816:web:27c6e8676f65a54fc1826d"};
-const OWNER_EMAIL="chadalawadakavya5@gmail.com";
-const WEB3FORMS_KEY="PASTE";
-// =========================================
-const $=id=>document.getElementById(id),GOAL=66795,START='2027-01-01',END='2027-12-31';
-let data={},dream='',ref=null;
-const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const stamp=()=>{const d=new Date;return iso(d)+'T'+d.toTimeString().slice(0,5)};
-const when=a=>a?new Date(a).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}):'';
-const DEMO=iso(new Date)<START,KEY=DEMO?'savings2027demo2':'savings2027';
-const nice=s=>new Date(s+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
-const esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-const rs=n=>'₹'+n.toLocaleString('en-IN');
-function clean(o){const r={},used=new Set;for(const[n,v]of Object.entries(o||{})){const d=v&&v.d,note=String(v&&v.note||'').slice(0,60),at=v&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(v.at)?v.at:'';if(/^\d+$/.test(n)&&n>=1&&n<=365&&/^\d{4}-\d\d-\d\d$/.test(d)&&!isNaN(new Date(d+'T00:00'))&&(DEMO||d.startsWith('2027'))){r[n]={d,at,note}}}return r}
 
-const save=()=>{if(ref)ref.set(JSON.parse(JSON.stringify({ticks:data,dream}))).catch(()=>toast('Save failed. Check your internet.'))};
-const sum=()=>Object.keys(data).reduce((a,n)=>a+ +n,0);
-let tt;function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3200)}
-function modal(html,ok,label){const d=$('dlg');d.innerHTML=html+'<div class="row"><button id="no">Cancel</button>'+(ok?'<button class="go" id="yes">'+label+'</button>':'')+'</div>';$('no').onclick=()=>d.close();if(ok)$('yes').onclick=()=>{d.close();ok()};d.showModal()}
-function freeDays(){const out=[],today=iso(new Date),used=new Set(Object.values(data).map(v=>v.d));if(DEMO)return[today];for(let d=new Date(2027,0,1);iso(d)<=today&&iso(d)<=END;d.setDate(d.getDate()+1))if(($('multi').checked||!used.has(iso(d))))out.unshift(iso(d));return out}
-function tap(n){
- if(data[n])return modal(`<h2>Undo ${rs(n)}?</h2><p>For ${nice(data[n].d)}. Saved on ${when(data[n].at)}.</p>`,()=>{delete data[n];save();draw();toast(rs(n)+' removed')},'Remove tick');
- const today=iso(new Date);
- const free=freeDays();
- if(!free.length)return toast('Every day so far has a tick. Come back tomorrow.');
- const opts=free.map(d=>`<option value="${d}">${DEMO?'Warm-up, today':d==today?'Today':'Missed day'}: ${nice(d)}</option>`).join('');
- modal(`<h2>Save ${rs(n)}?</h2><p>Tick it after you’ve put the money aside.</p><select id="day" aria-label="Day">${opts}</select><input id="note" maxlength="60" placeholder="Note (optional)" style="width:100%;margin-bottom:10px" aria-label="Note">`,()=>{
-  const before=sum();chime();data[n]={d:$('day').value,at:stamp(),note:$('note').value.trim()};save();draw();
-  const m=[1,.75,.5,.25].find(p=>before<GOAL*p&&sum()>=GOAL*p);
-  if(m){coins();toast(m==1?'You did it. ₹66,795 saved!':m*100+'% of your goal reached!')}else toast(rs(n)+' saved')},'Tick it')
+<script>
+// ===== Firebase & Owner Config (Preserved) =====
+const firebaseConfig = {
+  apiKey: "AIzaSyBD-vZWAD5qWFSyg1efTxu11xmhQhIgEP4",
+  authDomain: "savings-2027-9036f.firebaseapp.com",
+  projectId: "savings-2027-9036f",
+  appId: "1:1009490881816:web:27c6e8676f65a54fc1826d"
+};
+const OWNER_EMAIL = "chadalawadakavya5@gmail.com";
+const WEB3FORMS_KEY = "PASTE";
+// ===============================================
+
+const $ = id => document.getElementById(id);
+const GOAL = 66795, START = '2027-01-01', END = '2027-12-31';
+
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const stamp = () => { const d = new Date(); return iso(d) + 'T' + d.toTimeString().slice(0, 5); };
+const when = a => a ? new Date(a).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+const nice = s => new Date(s + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+const esc = t => String(t || '').replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+const rs = n => '₹' + Number(n || 0).toLocaleString('en-IN');
+const DEMO = iso(new Date()) < START;
+
+// App State (All synced inside the same Firestore saves doc!)
+let data = {};          // Savings ticks
+let dream = '';         // 2027 dream
+let resolutions = [];   // [{id, text, cat, quote, done, at}]
+let focusGoals = [];    // [{id, text, done, date}]
+let focusHistory = [];  // [{id, mode, mins, secs, goal, date, at}]
+let timetable = {};     // { Daily: [{id, start, end, title, tag, done}], Mon: ... }
+let diary = {};         // { '2027-01-01': {title, mood, body, updated} }
+let calEvents = {};     // { '2027-01-01': [{id, text}] }
+let moods = {};         // { '2027-01-01': '✨' }
+let ref = null;
+
+const DEFAULT_RESOLUTIONS = [
+  { id: 'r1', text: 'Complete the ₹66,795 Savings Challenge', cat: 'Wealth', quote: 'Discipline turns daily rupees into lifelong freedom.', done: false },
+  { id: 'r2', text: 'Protect 1 hour of deep, distraction-free focus daily', cat: 'Career', quote: 'Quiet consistency beats noisy bursts of motivation.', done: false },
+  { id: 'r3', text: 'Prioritize sleep, hydration, and glowing skin', cat: 'Health', quote: 'Treat your body like a sanctuary, not an afterthought.', done: false }
+];
+
+const RES_QUOTES = [
+  'Small promises kept to yourself build unshakable confidence.',
+  'Become the person your 2027 self will thank.',
+  'Elegance is discipline made visible.',
+  'One focused day at a time creates a luxury life.',
+  'Your future is sculpted by what you do today.',
+  'Quiet progress is still extraordinary progress.',
+  'Consistency is the rarest and highest form of luxury.'
+];
+
+const DAILY_QUOTES = [
+  '“Small amounts saved daily build empires quietly.”',
+  '“Luxury is peace of mind, a clear schedule, and a growing vault.”',
+  '“Missed a day? Begin again with grace.”',
+  '“Protect your time the way you protect your wealth.”',
+  '“Your dream is worth one box, one hour, one page a day.”',
+  '“Discipline is choosing what you want most over what you want now.”'
+];
+
+const DIARY_PROMPTS = [
+  'What is one small win from today that made you smile?',
+  'What are three things you are deeply grateful for right now?',
+  'If 2027 were a movie, what was today’s favorite scene?',
+  'What drained your energy today, and what restored it?',
+  'Write a short note of encouragement to your future self.'
+];
+
+// Local preferences helper
+const pref = (k, v) => {
+  try {
+    if (v === undefined) return localStorage.getItem(k) || '';
+    localStorage.setItem(k, v);
+  } catch (e) { return ''; }
+};
+
+// Toast & Modal
+let tt;
+function toast(m) {
+  const t = $('toast');
+  t.textContent = m;
+  t.style.display = 'block';
+  clearTimeout(tt);
+  tt = setTimeout(() => t.style.display = 'none', 3200);
 }
-function coins(){for(let i=0;i<60;i++){const c=document.createElement('span');c.className='coin';c.style.left=Math.random()*100+'vw';c.style.animationDelay=Math.random()+'s';document.body.append(c);setTimeout(()=>c.remove(),3600)}}
-for(let n=1;n<=365;n++){const b=document.createElement('button');b.textContent=n;b.id='b'+n;b.onclick=()=>tap(n);$('grid').append(b)}
-function show(n){const b=$('b'+n);if(!b)return toast('Enter a number from 1 to 365');b.scrollIntoView({block:'center',behavior:'smooth'});b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),2500);if(data[n])toast(rs(n)+' is already ticked')}
-$('find').onclick=()=>show(+$('q').value);
-$('q').onkeydown=e=>{if(e.key=='Enter')show(+$('q').value)};
-$('rand').onclick=()=>{const f=[];const[lo,hi]=$('tier').value.split(',').map(Number);for(let n=lo;n<=hi;n++)if(!data[n])f.push(n);if(!f.length)return toast('All boxes in this range are ticked');const n=f[Math.random()*f.length|0];show(n);toast('Try '+rs(n))};
-$('exp').onclick=()=>{modal('<h2>Your backup</h2><p>Copy this and keep it in your notes.</p><textarea id="code" rows="5" readonly></textarea>',()=>{const c=JSON.stringify(data);(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>toast('Backup copied'),()=>toast('Copy failed. Export again and select the text.'))},'Copy');$('code').value=JSON.stringify(data)};
-$('imp').onclick=()=>modal('<h2>Import backup</h2><p>Paste your backup. It replaces the current ticks.</p><textarea id="code" rows="5"></textarea>',()=>{try{const r=clean(JSON.parse($('code').value));if(!Object.keys(r).length)throw 0;data=r;save();draw();toast('Backup imported')}catch(e){toast('That backup could not be read. Paste the full text.')}},'Import');
-function draw(){
- const t=sum(),p=t/GOAL*100,dates=new Set(Object.values(data).map(v=>v.d));
- const got=[['First tick',dates.size>0],['7 day streak',0],['30 boxes',Object.keys(data).length>=30],['₹10,000',t>=10000],['Halfway',t>=GOAL/2],['All 365',t>=GOAL]];
- let best=0,run=0,prev=0;[...dates].sort().forEach(x=>{const v=Date.parse(x)/864e5;run=v-prev==1?run+1:1;prev=v;best=Math.max(best,run)});got[1][1]=best>=7;
- $('best').textContent=best;const c=Object.keys(data).length;$('avg').textContent=rs(c?Math.round(t/c):0);
- $('dleft').textContent=Math.min(365,Math.max(0,Math.ceil((new Date(2028,0,1)-new Date)/864e5)));
- const nx=[.25,.5,.75,1].find(p=>t<GOAL*p);$('next').textContent=nx?rs(Math.ceil(GOAL*nx)-t)+' to reach '+nx*100+'%':'Goal complete 🎉';
- $('badges').innerHTML=got.map(([n,ok])=>`<span class="chip${ok?' got':''}">${n}</span>`).join('');
- const rk=rank();$('rank').textContent=rk;$('jar').firstChild.style.height=(t?Math.max(4,t/GOAL*100):0)+'%';
- $('total').textContent=rs(t);$('left').textContent=rs(GOAL-t);$('days').textContent=(DEMO?Object.keys(data).length:dates.size)+'/365';$('pct').textContent=p.toFixed(1)+'%';$('ring').style.setProperty('--p',p);
- let s=0,d=new Date;if(!dates.has(iso(d)))d.setDate(d.getDate()-1);while(dates.has(iso(d))){s++;d.setDate(d.getDate()-1)}$('streak').textContent=s;
- for(let n=1;n<=365;n++){const b=$('b'+n);b.classList.toggle('on',!!data[n]);b.setAttribute('aria-pressed',!!data[n])}
- const m=Array(12).fill(0);for(const[n,x]of Object.entries(data))m[+x.d.slice(5,7)-1]+=+n;
- const max=Math.max(...m,1);
- $('chart').innerHTML=m.map((v,i)=>`<div title="${rs(v)}"><i style="height:${v/max*115}px"></i>${'JFMAMJJASOND'[i]}</div>`).join('');
- const h=Object.entries(data).sort((a,b)=>(b[1].d+b[1].at).localeCompare(a[1].d+a[1].at));
- $('hist').innerHTML=h.length?h.map(([n,x])=>`<li><span>${nice(x.d)}<br><small class="mute">Saved ${when(x.at)}${x.note?' · '+esc(x.note):''}</small></span><b>${rs(+n)}</b><button onclick="tap(${n})">Undo</button></li>`).join(''):'<li class="mute">No ticks yet. Your first one goes here.</li>';
+function modal(html, ok, label) {
+  const d = $('dlg');
+  d.innerHTML = html + '<div class="row" style="margin-top:14px;justify-content:flex-end"><button class="ghost" id="no">Cancel</button>' + (ok ? '<button class="go" id="yes">' + label + '</button>' : '') + '</div>';
+  $('no').onclick = () => d.close();
+  if (ok) $('yes').onclick = () => { d.close(); ok(); };
+  d.showModal();
 }
-$('demo').hidden=!DEMO;
-$('reset').onclick=()=>modal('<h2>Reset warm-up ticks?</h2>',()=>{data={};save();draw();toast('Warm-up cleared')},'Reset');
-const pref=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch(e){return''}};
-const pal=v=>{document.documentElement.dataset.pal=v;$('pal').value=v;pref('pal2027',v)};
-pal(pref('pal2027'));$('pal').onchange=e=>pal(e.target.value);
-$('dream').onchange=e=>{dream=e.target.value;save();toast('Dream saved')};
-$('filter').onchange=e=>$('grid').className=e.target.value;
-$('share').onclick=()=>{const m=`I've saved ${rs(sum())} of ₹66,795 in the 2027 Savings Challenge (${Object.keys(data).length}/365 boxes). Join me!`;(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>toast('Message copied'),()=>toast(m))};
-const problem=typeof firebase=='undefined'?'Firebase did not load. Open the deployed link in Chrome.':Object.values(firebaseConfig).includes('PASTE')?'Setup pending: add your Firebase config in index.html.':'';
-if(problem){$('enter').onclick=()=>toast(problem);toast(problem);draw()}else{
-firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(),db=firebase.firestore();
-db.enablePersistence().catch(()=>{});
-$('enter').onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(()=>toast('Login failed. Open this link in Chrome or Safari.'));
-$('out').onclick=()=>auth.signOut().then(()=>location.reload());
-function list(id,rows){$(id).replaceChildren(...rows.map(([x,y])=>{const li=document.createElement('li'),p=document.createElement('b'),q=document.createElement('small');p.textContent=x;q.textContent=y;li.append(p,q);return li}))}
-auth.onAuthStateChanged(async u=>{
- if(!u)return;
- $('hello').textContent='Hi, '+(u.displayName||'friend')+' 👋';$('sync').textContent='Loading your data…';
- db.doc(`users/${u.uid}/saves/${DEMO?'demo':'real'}`).onSnapshot({includeMetadataChanges:true},snap=>{
-  if(!snap.exists&&snap.metadata.fromCache)return;
-  const v=snap.data()||{};data=clean(v.ticks);dream=String(v.dream||'');ref=snap.ref;
-  if(document.activeElement!==$('dream'))$('dream').value=dream;
-  $('welcome').hidden=true;$('sync').textContent=snap.metadata.hasPendingWrites?'Saving…':'Saved to your account';draw()
- },()=>toast('Could not load your data. Try again.'));
- const me=db.doc('members/'+u.uid),now=stamp();
- try{const old=await me.get();await me.set({name:u.displayName||'',email:u.email||'',joined:old.exists&&old.data().joined||now,seen:now})}catch(e){}
- if(u.email===OWNER_EMAIL){$('friends').hidden=$('inbox').hidden=false;
-  db.collection('members').onSnapshot(q=>list('members',q.docs.map(d=>{const v=d.data();return[String(v.name),v.email+' · last seen '+when(v.seen)]})));
-  db.collection('queries').onSnapshot(q=>list('msgs',q.docs.map(d=>{const v=d.data();return[String(v.from),String(v.text)]})))}
+function coins() {
+  for (let i = 0; i < 55; i++) {
+    const c = document.createElement('span');
+    c.className = 'coin';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.animationDelay = Math.random() * 0.9 + 's';
+    document.body.append(c);
+    setTimeout(() => c.remove(), 3500);
+  }
+}
+
+// Sound Chime
+let muted = pref('mute2027') === '1';
+const updateSoundIcon = () => $('sound').textContent = muted ? '🔇' : '🔔';
+$('sound').onclick = () => { muted = !muted; pref('mute2027', muted ? '1' : '0'); updateSoundIcon(); toast(muted ? 'Sound muted' : 'Sound enabled'); };
+updateSoundIcon();
+
+function chime() {
+  if (navigator.vibrate) navigator.vibrate(35);
+  if (muted) return;
+  try {
+    const c = new (window.AudioContext || window.webkitAudioContext)();
+    [880, 1320].forEach((f, i) => {
+      const o = c.createOscillator(), g = c.createGain(), at = c.currentTime + i * 0.09;
+      o.frequency.value = f;
+      g.gain.setValueAtTime(0.14, at);
+      g.gain.exponentialRampToValueAtTime(0.001, at + 0.4);
+      o.connect(g).connect(c.destination);
+      o.start(at); o.stop(at + 0.42);
+    });
+    setTimeout(() => c.close(), 900);
+  } catch (e) {}
+}
+
+// ==================== THEME & BACKGROUND STUDIO ====================
+function applyTheme(pal) {
+  const v = pal || 'obsidian';
+  document.documentElement.dataset.pal = v;
+  pref('pal2027_v2', v);
+  document.querySelectorAll('#themeSwatches .swatch-btn').forEach(b => b.classList.toggle('active', b.dataset.pal === v));
+}
+function applyBg(bg) {
+  const v = bg || 'aurora';
+  document.documentElement.dataset.bg = v;
+  pref('bg2027_v2', v);
+  document.querySelectorAll('#bgSwatches .swatch-btn').forEach(b => b.classList.toggle('active', b.dataset.bg === v));
+}
+applyTheme(pref('pal2027_v2') || 'obsidian');
+applyBg(pref('bg2027_v2') || 'aurora');
+
+$('openStudio').onclick = () => $('studioDlg').showModal();
+$('closeStudio').onclick = () => $('studioDlg').close();
+document.querySelectorAll('#themeSwatches .swatch-btn').forEach(b => {
+  b.onclick = () => { applyTheme(b.dataset.pal); toast('Theme: ' + b.textContent.trim()); };
 });
-$('send').onclick=async()=>{const u=auth.currentUser,text=$('msg').value.trim();if(!u||!text)return toast('Write a message first');
- try{await db.collection('queries').add({uid:u.uid,from:u.email,text,at:stamp()});$('msg').value='';toast('Message sent');
-  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'Savings Challenge question',email:u.email,name:u.displayName,message:text})}).catch(()=>{})
- }catch(e){toast('Message not sent. Try again.')}};
-function rank(){const t=sum();return t>=GOAL?'💎 Diamond saver':t>=GOAL*.75?'🏆 Platinum saver':t>=GOAL/2?'🥇 Gold saver':t>=GOAL/4?'🥈 Silver saver':'🥉 Bronze saver'}
-let muted=pref('mute2027')==='1';
-const icon=()=>$('sound').textContent=muted?'🔇 Sound off':'🔔 Sound on';
-$('sound').onclick=()=>{muted=!muted;pref('mute2027',muted?'1':'0');icon()};icon();
-function chime(){if(navigator.vibrate)navigator.vibrate(40);if(muted)return;try{const c=new AudioContext;[880,1320].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),at=c.currentTime+i*.1;o.frequency.value=f;g.gain.setValueAtTime(.15,at);g.gain.exponentialRampToValueAtTime(.001,at+.4);o.connect(g).connect(c.destination);o.start(at);o.stop(at+.4)});setTimeout(()=>c.close(),900)}catch(e){}}
-function tickDown(){const ms=new Date(2027,0,1)-new Date;if(ms<=0){$('count').textContent='';return}const s=ms/1000|0;$('count').textContent=`🎆 New Year in ${s/86400|0}d ${(s/3600|0)%24}h ${(s/60|0)%60}m ${s%60}s`}
-tickDown();setInterval(tickDown,1000);
-$('card').onclick=()=>{const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#2a1f08');g.addColorStop(1,'#0f0b05');x.fillStyle=g;x.fillRect(0,0,1080,1350);x.strokeStyle='#f0ca6b';x.lineWidth=6;x.strokeRect(45,45,990,1260);x.textAlign='center';
- [['2027 Savings Challenge',64,250],[$('hello').textContent.replace(/^Hi, | 👋$/g,''),52,400],[rs(sum()),180,700],['saved of ₹66,795',48,800],[Object.keys(data).length+' of 365 boxes',48,920],[rank(),60,1100]].forEach(([w,z,y])=>{x.fillStyle=z>60?'#f0ca6b':'#fbf3df';x.font=`600 ${z}px Georgia,serif`;x.fillText(w,540,y,940)});
- c.toBlob(async b=>{const f=new File([b],'savings-2027.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[f]}))return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()})};
-const Q=['Small amounts add up.','One box today is one step closer.','Save first, then spend.','Missed a day? Just start again.','Your dream is worth a box a day.'];
-$('quote').textContent=Q[new Date().getDate()%Q.length];
-$('csv').onclick=()=>{const rows=[['Date','Amount','Saved at','Note'],...Object.entries(data).sort((a,b)=>a[1].d.localeCompare(b[1].d)).map(([n,x])=>[x.d,n,x.at,x.note.replace(/^[=+\-@]/,"'$&")])];
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(w=>w.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download='savings-2027.csv';a.click()};
-$('clear').onclick=()=>modal('<h2>Reset all ticks?</h2><p>This cannot be undone. Export a backup first.</p>',()=>{data={};save();draw();toast('All ticks cleared')},'Reset');
-draw();
+document.querySelectorAll('#bgSwatches .swatch-btn').forEach(b => {
+  b.onclick = () => { applyBg(b.dataset.bg); toast('Background: ' + b.textContent.trim()); };
+});
+
+// ==================== NAVIGATION TABS ====================
+function switchTab(tab) {
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + tab));
+  document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (tab === 'calendar') renderCalendar();
 }
-</script></body></html>
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+document.querySelectorAll('[data-tab-jump]').forEach(b => b.onclick = () => switchTab(b.dataset.tabJump));
+
+// Quote switcher
+let qIdx = new Date().getDate() % DAILY_QUOTES.length;
+$('quote').textContent = DAILY_QUOTES[qIdx];
+$('quoteBanner').onclick = () => {
+  qIdx = (qIdx + 1) % DAILY_QUOTES.length;
+  $('quote').textContent = DAILY_QUOTES[qIdx];
+};
+
+// ==================== SAVE ALL STATE TO FIREBASE + LOCAL ====================
+function saveAll() {
+  const payload = {
+    ticks: data,
+    dream,
+    resolutions,
+    focusGoals,
+    focusHistory,
+    timetable,
+    diary,
+    calEvents,
+    moods
+  };
+  try { localStorage.setItem('atelier2027_cache', JSON.stringify(payload)); } catch (e) {}
+  if (ref) {
+    ref.set(JSON.parse(JSON.stringify(payload))).catch(() => toast('Save failed. Check your internet.'));
+  }
+}
+
+// ==================== TODAY'S MOOD ====================
+function renderMoodBar() {
+  const today = iso(new Date());
+  const cur = moods[today] || '';
+  document.querySelectorAll('#moodBar button').forEach(b => {
+    b.classList.toggle('active', b.dataset.mood === cur);
+  });
+}
+document.querySelectorAll('#moodBar button').forEach(b => {
+  b.onclick = () => {
+    const today = iso(new Date());
+    moods[today] = b.dataset.mood;
+    chime();
+    saveAll();
+    renderMoodBar();
+    renderCalendar();
+    toast('Mood saved for today ' + b.dataset.mood);
+  };
+});
+
+// ==================== SAVINGS VAULT LOGIC ====================
+function clean(o) {
+  const r = {};
+  for (const [n, v] of Object.entries(o || {})) {
+    const d = v && v.d, note = String(v && v.note || '').slice(0, 60);
+    const at = v && /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(v.at) ? v.at : '';
+    if (/^\d+$/.test(n) && n >= 1 && n <= 365 && /^\d{4}-\d\d-\d\d$/.test(d) && !isNaN(new Date(d + 'T00:00')) && (DEMO || d.startsWith('2027'))) {
+      r[n] = { d, at, note };
+    }
+  }
+  return r;
+}
+const sum = () => Object.keys(data).reduce((a, n) => a + +n, 0);
+function rank() {
+  const t = sum();
+  return t >= GOAL ? '💎 Diamond Saver' : t >= GOAL * .75 ? '🏆 Platinum Saver' : t >= GOAL / 2 ? '🥇 Gold Saver' : t >= GOAL / 4 ? '🥈 Silver Saver' : '🥉 Bronze Saver';
+}
+function freeDays() {
+  const out = [], today = iso(new Date()), used = new Set(Object.values(data).map(v => v.d));
+  if (DEMO) return [today];
+  for (let d = new Date(2027, 0, 1); iso(d) <= today && iso(d) <= END; d.setDate(d.getDate() + 1)) {
+    if ($('multi').checked || !used.has(iso(d))) out.unshift(iso(d));
+  }
+  return out;
+}
+window.tap = function(n) {
+  if (data[n]) {
+    return modal(`<h2>Undo ${rs(n)}?</h2><p class="mute">For ${nice(data[n].d)}. Saved on ${when(data[n].at)}.</p>`, () => {
+      delete data[n]; saveAll(); drawSavings(); toast(rs(n) + ' removed');
+    }, 'Remove Tick');
+  }
+  const today = iso(new Date()), free = freeDays();
+  if (!free.length) return toast('Every day so far has a tick. Come back tomorrow!');
+  const opts = free.map(d => `<option value="${d}">${DEMO ? 'Warm-up, today' : d == today ? 'Today' : 'Missed day'}: ${nice(d)}</option>`).join('');
+  modal(`<h2>Save ${rs(n)}?</h2><p class="mute">Tick it after setting the money aside.</p><select id="day">${opts}</select><input id="note" maxlength="60" placeholder="Optional note (e.g. skipped coffee)">`, () => {
+    const before = sum(); chime();
+    data[n] = { d: $('day').value, at: stamp(), note: $('note').value.trim() };
+    saveAll(); drawSavings();
+    const m = [1, .75, .5, .25].find(p => before < GOAL * p && sum() >= GOAL * p);
+    if (m) { coins(); toast(m == 1 ? 'You did it! ₹66,795 saved!' : (m * 100) + '% of your goal reached!'); }
+    else toast(rs(n) + ' saved');
+  }, 'Tick It');
+};
+
+// Build 365 grid
+for (let n = 1; n <= 365; n++) {
+  const b = document.createElement('button');
+  b.textContent = n; b.id = 'b' + n;
+  b.onclick = () => window.tap(n);
+  $('grid').append(b);
+}
+function showBox(n) {
+  const b = $('b' + n);
+  if (!b) return toast('Enter a number from 1 to 365');
+  b.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  b.classList.add('hit');
+  setTimeout(() => b.classList.remove('hit'), 2400);
+  if (data[n]) toast(rs(n) + ' is already ticked');
+}
+$('find').onclick = () => showBox(+$('q').value);
+$('q').onkeydown = e => { if (e.key === 'Enter') showBox(+$('q').value); };
+$('rand').onclick = () => {
+  const f = [], [lo, hi] = $('tier').value.split(',').map(Number);
+  for (let n = lo; n <= hi; n++) if (!data[n]) f.push(n);
+  if (!f.length) return toast('All boxes in this range are ticked!');
+  const n = f[Math.random() * f.length | 0];
+  showBox(n); toast('Try ' + rs(n));
+};
+$('filter').onchange = e => $('grid').className = e.target.value;
+$('dream').onchange = e => { dream = e.target.value; saveAll(); toast('2027 Dream saved'); };
+$('demo').hidden = !DEMO;
+$('reset').onclick = () => modal('<h2>Reset warm-up ticks?</h2>', () => { data = {}; saveAll(); drawSavings(); toast('Warm-up cleared'); }, 'Reset');
+
+function drawSavings() {
+  const t = sum(), p = t / GOAL * 100, dates = new Set(Object.values(data).map(v => v.d));
+  const got = [
+    ['First Tick', dates.size > 0],
+    ['7-Day Streak', false],
+    ['30 Boxes', Object.keys(data).length >= 30],
+    ['₹10,000 Club', t >= 10000],
+    ['Halfway', t >= GOAL / 2],
+    ['All 365 Crown', t >= GOAL]
+  ];
+  let best = 0, run = 0, prev = 0;
+  [...dates].sort().forEach(x => {
+    const v = Date.parse(x) / 864e5;
+    run = v - prev === 1 ? run + 1 : 1; prev = v;
+    best = Math.max(best, run);
+  });
+  got[1][1] = best >= 7;
+  $('best').textContent = best;
+  const c = Object.keys(data).length;
+  $('avg').textContent = rs(c ? Math.round(t / c) : 0);
+  $('dleft').textContent = Math.min(365, Math.max(0, Math.ceil((new Date(2028, 0, 1) - new Date()) / 864e5)));
+  const nx = [.25, .5, .75, 1].find(x => t < GOAL * x);
+  $('next').textContent = nx ? rs(Math.ceil(GOAL * nx) - t) + ' to ' + (nx * 100) + '%' : 'Goal Complete 🎉';
+  $('badges').innerHTML = got.map(([nm, ok]) => `<span class="chip${ok ? ' got' : ''}">${ok ? '★ ' : ''}${nm}</span>`).join('');
+  const rk = rank();
+  $('rank').textContent = rk;
+  $('rankBadge').textContent = rk;
+  $('jar').firstChild.style.height = (t ? Math.max(5, t / GOAL * 100) : 0) + '%';
+  $('total').textContent = rs(t);
+  $('left').textContent = rs(GOAL - t);
+  $('days').textContent = (DEMO ? c : dates.size) + '/365';
+  $('pct').textContent = p.toFixed(1) + '%';
+  $('ring').style.setProperty('--p', p);
+
+  let s = 0, d = new Date();
+  if (!dates.has(iso(d))) d.setDate(d.getDate() - 1);
+  while (dates.has(iso(d))) { s++; d.setDate(d.getDate() - 1); }
+  $('streak').textContent = s;
+
+  for (let n = 1; n <= 365; n++) {
+    const b = $('b' + n);
+    b.classList.toggle('on', !!data[n]);
+    b.setAttribute('aria-pressed', !!data[n]);
+  }
+  const m = Array(12).fill(0);
+  for (const [n, x] of Object.entries(data)) m[+x.d.slice(5, 7) - 1] += +n;
+  const max = Math.max(...m, 1);
+  $('chart').innerHTML = m.map((v, i) => `<div title="${rs(v)}"><i style="height:${v / max * 118}px"></i>${'JFMAMJJASOND'[i]}</div>`).join('');
+
+  const h = Object.entries(data).sort((a, b) => (b[1].d + b[1].at).localeCompare(a[1].d + a[1].at));
+  $('hist').innerHTML = h.length ? h.map(([n, x]) =>
+    `<li><span><b>${nice(x.d)}</b><br><small class="mute">${when(x.at)}${x.note ? ' · ' + esc(x.note) : ''}</small></span><b style="color:var(--gold)">${rs(+n)}</b><button class="ghost" onclick="tap(${n})">Undo</button></li>`
+  ).join('') : '<li class="mute">No ticks yet. Your first deposit appears here.</li>';
+}
+
+// ==================== 2027 RESOLUTIONS ====================
+function renderResolutions() {
+  const list = resolutions.length ? resolutions : DEFAULT_RESOLUTIONS;
+  const doneCount = list.filter(r => r.done).length;
+  $('resSummary').textContent = `${doneCount} / ${list.length} Completed`;
+  $('resBar').style.width = (list.length ? (doneCount / list.length) * 100 : 0) + '%';
+  $('resGrid').innerHTML = list.map(r => `
+    <div class="res-card ${r.done ? 'done' : ''}">
+      <div>
+        <div class="row" style="justify-content:space-between;margin-bottom:10px">
+          <span class="res-tag">${esc(r.cat || '2027')}</span>
+          <button class="ghost" style="padding:3px 9px;font-size:0.75rem" onclick="delRes('${r.id}')">✕</button>
+        </div>
+        <div class="res-quote">“${esc(r.text)}”</div>
+        <div class="res-sub" style="margin-top:8px">${esc(r.quote || '')}</div>
+      </div>
+      <div class="row" style="justify-content:space-between;margin-top:8px">
+        <span class="mute" style="font-size:0.75rem">${r.done ? '✨ Achieved' : 'In Progress'}</span>
+        <button class="${r.done ? 'ghost' : 'go'}" style="padding:7px 14px;font-size:0.8rem" onclick="toggleRes('${r.id}')">${r.done ? 'Undo' : '✓ Tick Goal'}</button>
+      </div>
+    </div>
+  `).join('');
+}
+$('addRes').onclick = () => {
+  const txt = $('resInput').value.trim();
+  if (!txt) return toast('Write a resolution first');
+  if (!resolutions.length) resolutions = [...DEFAULT_RESOLUTIONS];
+  resolutions.unshift({
+    id: 'r' + Date.now(),
+    text: txt,
+    cat: $('resCat').value,
+    quote: RES_QUOTES[Math.floor(Math.random() * RES_QUOTES.length)],
+    done: false
+  });
+  $('resInput').value = '';
+  chime(); saveAll(); renderResolutions(); toast('Resolution added ✨');
+};
+window.toggleRes = id => {
+  if (!resolutions.length) resolutions = [...DEFAULT_RESOLUTIONS];
+  const item = resolutions.find(r => r.id === id);
+  if (!item) return;
+  item.done = !item.done;
+  if (item.done) { chime(); coins(); toast('Resolution achieved! 🎉'); }
+  saveAll(); renderResolutions();
+};
+window.delRes = id => {
+  if (!resolutions.length) resolutions = [...DEFAULT_RESOLUTIONS];
+  resolutions = resolutions.filter(r => r.id !== id);
+  saveAll(); renderResolutions(); toast('Removed');
+};
+
+// ==================== FOCUS STUDIO (POMODORO + STOPWATCH + FULLSCREEN) ====================
+let focusMode = 'pomo'; // 'pomo' or 'stop'
+let pomoTotalSecs = 25 * 60;
+let focusSecs = 25 * 60;
+let focusRunning = false;
+let focusTimer = null;
+let activeGoalText = '';
+
+function fmtClock(sec) {
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  const pad = n => String(n).padStart(2, '0');
+  return h > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+}
+function updateFocusUI() {
+  const txt = fmtClock(focusSecs);
+  $('focusDisplay').textContent = txt;
+  $('fsDigits').textContent = txt;
+  $('focusStart').textContent = focusRunning ? '⏸ Pause' : '▶ Start';
+  $('fsToggle').textContent = focusRunning ? '⏸ Pause' : '▶ Start';
+  $('fsModeLabel').textContent = focusMode === 'pomo' ? 'POMODORO FOCUS' : 'AESTHETIC STOPWATCH';
+  const gText = activeGoalText ? `Focusing on: “${activeGoalText}”` : 'Deep Focus Session';
+  $('focusGoalDisplay').textContent = activeGoalText ? `🎯 ${activeGoalText}` : 'Tap a goal below or start focusing';
+  $('fsGoalLabel').textContent = gText;
+}
+function setFocusMode(m) {
+  stopFocusTimer();
+  focusMode = m;
+  $('modePomo').classList.toggle('active', m === 'pomo');
+  $('modeStop').classList.toggle('active', m === 'stop');
+  $('pomoPresets').style.display = m === 'pomo' ? 'flex' : 'none';
+  focusSecs = m === 'pomo' ? pomoTotalSecs : 0;
+  updateFocusUI();
+}
+$('modePomo').onclick = () => setFocusMode('pomo');
+$('modeStop').onclick = () => setFocusMode('stop');
+
+document.querySelectorAll('.preset-btn').forEach(b => {
+  b.onclick = () => {
+    stopFocusTimer();
+    pomoTotalSecs = Number(b.dataset.min) * 60;
+    focusSecs = pomoTotalSecs;
+    updateFocusUI();
+    toast(`Timer set to ${b.dataset.min} min`);
+  };
+});
+$('setCustomMin').onclick = () => {
+  const m = Math.max(1, Math.min(240, Number($('customMin').value) || 25));
+  stopFocusTimer();
+  pomoTotalSecs = m * 60;
+  focusSecs = pomoTotalSecs;
+  updateFocusUI();
+  toast(`Custom timer: ${m} min`);
+};
+
+function stopFocusTimer() {
+  focusRunning = false;
+  clearInterval(focusTimer);
+  focusTimer = null;
+}
+function toggleFocus() {
+  if (focusRunning) {
+    stopFocusTimer();
+  } else {
+    focusRunning = true;
+    focusTimer = setInterval(() => {
+      if (focusMode === 'pomo') {
+        if (focusSecs > 0) {
+          focusSecs--;
+          updateFocusUI();
+        } else {
+          stopFocusTimer();
+          chime(); coins();
+          logFocusSession(pomoTotalSecs);
+          toast('Pomodoro complete! Logged to history ✨');
+          focusSecs = pomoTotalSecs;
+          updateFocusUI();
+        }
+      } else {
+        focusSecs++;
+        updateFocusUI();
+      }
+    }, 1000);
+  }
+  updateFocusUI();
+}
+function logFocusSession(elapsedSec) {
+  if (elapsedSec < 10) return toast('Focus at least 10 seconds to log');
+  const mins = Math.max(1, Math.round(elapsedSec / 60));
+  focusHistory.unshift({
+    id: 'f' + Date.now(),
+    mode: focusMode === 'pomo' ? 'Pomodoro' : 'Stopwatch',
+    mins,
+    secs: elapsedSec,
+    goal: activeGoalText || 'Deep Focus',
+    date: iso(new Date()),
+    at: stamp()
+  });
+  if (focusHistory.length > 100) focusHistory = focusHistory.slice(0, 100);
+  saveAll();
+  renderFocusHistory();
+  renderCalendar();
+}
+
+$('focusStart').onclick = toggleFocus;
+$('fsToggle').onclick = toggleFocus;
+$('focusReset').onclick = () => {
+  stopFocusTimer();
+  focusSecs = focusMode === 'pomo' ? pomoTotalSecs : 0;
+  updateFocusUI();
+};
+function finishAndLog() {
+  const elapsed = focusMode === 'pomo' ? (pomoTotalSecs - focusSecs) : focusSecs;
+  stopFocusTimer();
+  logFocusSession(elapsed);
+  focusSecs = focusMode === 'pomo' ? pomoTotalSecs : 0;
+  updateFocusUI();
+  chime();
+  toast('Session logged to Focus History ✓');
+}
+$('focusSaveLog').onclick = finishAndLog;
+$('fsFinish').onclick = finishAndLog;
+
+// Fullscreen Cinema Clock
+function openFullscreenClock() {
+  const el = $('focus-fs');
+  el.classList.add('open');
+  el.setAttribute('aria-hidden', 'false');
+  if (document.documentElement.requestFullscreen) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  }
+}
+function closeFullscreenClock() {
+  const el = $('focus-fs');
+  el.classList.remove('open');
+  el.setAttribute('aria-hidden', 'true');
+  if (document.fullscreenElement && document.exitFullscreen) {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+$('focusStage').onclick = openFullscreenClock;
+$('openFsBtn').onclick = openFullscreenClock;
+$('fsClose').onclick = closeFullscreenClock;
+
+// Ambient Soft Rain / Brown Noise Generator (Web Audio API - zero dependencies!)
+let ambientCtx = null, ambientOn = false;
+function toggleAmbient() {
+  if (ambientOn) {
+    try { ambientCtx && ambientCtx.close(); } catch (e) {}
+    ambientCtx = null; ambientOn = false;
+  } else {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const bufferSize = 2 * ctx.sampleRate;
+      const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      let lastOut = 0.0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        output[i] = (lastOut + (0.02 * white)) / 1.02;
+        lastOut = output[i];
+        output[i] *= 1.8;
+      }
+      const whiteNoise = ctx.createBufferSource();
+      whiteNoise.buffer = noiseBuffer;
+      whiteNoise.loop = true;
+      const gain = ctx.createGain();
+      gain.gain.value = 0.07;
+      whiteNoise.connect(gain).connect(ctx.destination);
+      whiteNoise.start(0);
+      ambientCtx = ctx;
+      ambientOn = true;
+    } catch (e) { toast('Audio unavailable'); }
+  }
+  const lbl = ambientOn ? '🎧 Ambient: On' : '🎧 Ambient: Off';
+  $('ambientBtn').textContent = lbl;
+  $('fsAmbient').textContent = lbl;
+}
+$('ambientBtn').onclick = toggleAmbient;
+$('fsAmbient').onclick = toggleAmbient;
+
+// Today's Focus Goals
+function renderFocusGoals() {
+  const today = iso(new Date());
+  const todayList = focusGoals.filter(g => g.date === today);
+  const doneCount = todayList.filter(g => g.done).length;
+  $('todayGoalsCount').textContent = `${doneCount}/${todayList.length} done`;
+  $('goalList').innerHTML = todayList.length ? todayList.map(g => `
+    <li>
+      <span style="cursor:pointer;flex:1" onclick="selectFocusGoal('${g.id}')">
+        <b style="${g.done ? 'text-decoration:line-through;opacity:.6' : ''}">${esc(g.text)}</b>
+        ${activeGoalText === g.text ? '<br><small style="color:var(--gold)">● Active in Timer</small>' : ''}
+      </span>
+      <div class="row">
+        <button class="ghost" onclick="toggleFocusGoal('${g.id}')">${g.done ? 'Undo' : '✓'}</button>
+        <button class="ghost" onclick="delFocusGoal('${g.id}')">✕</button>
+      </div>
+    </li>
+  `).join('') : '<li class="mute">Add your goals for today and tap one to link it to the clock.</li>';
+}
+$('addGoal').onclick = () => {
+  const txt = $('goalInput').value.trim();
+  if (!txt) return toast('Enter a goal first');
+  focusGoals.unshift({ id: 'g' + Date.now(), text: txt, done: false, date: iso(new Date()) });
+  activeGoalText = txt;
+  $('goalInput').value = '';
+  saveAll(); renderFocusGoals(); updateFocusUI();
+};
+window.selectFocusGoal = id => {
+  const g = focusGoals.find(x => x.id === id);
+  if (g) { activeGoalText = g.text; renderFocusGoals(); updateFocusUI(); toast('Linked to timer: ' + g.text); }
+};
+window.toggleFocusGoal = id => {
+  const g = focusGoals.find(x => x.id === id);
+  if (g) { g.done = !g.done; if (g.done) chime(); saveAll(); renderFocusGoals(); }
+};
+window.delFocusGoal = id => {
+  focusGoals = focusGoals.filter(x => x.id !== id);
+  saveAll(); renderFocusGoals();
+};
+
+function renderFocusHistory() {
+  const totalMins = focusHistory.reduce((a, x) => a + (x.mins || 0), 0);
+  $('totalFocusBadge').textContent = `${totalMins} mins total`;
+  $('focusHist').innerHTML = focusHistory.length ? focusHistory.map(h => `
+    <li>
+      <span><b>${esc(h.goal)}</b><br><small class="mute">${h.mode} · ${when(h.at)}</small></span>
+      <b class="mono" style="color:var(--gold)">${h.mins}m</b>
+    </li>
+  `).join('') : '<li class="mute">Completed Pomodoro & Stopwatch sessions will appear here.</li>';
+}
+
+// ==================== TIMETABLE PLANNER ====================
+let activeDay = 'Daily';
+document.querySelectorAll('#dayPills button').forEach(b => {
+  b.onclick = () => {
+    activeDay = b.dataset.day;
+    document.querySelectorAll('#dayPills button').forEach(x => x.classList.toggle('active', x === b));
+    renderTimetable();
+  };
+});
+function renderTimetable() {
+  const list = (timetable[activeDay] || []).slice().sort((a, b) => a.start.localeCompare(b.start));
+  $('plannerSummary').textContent = `${activeDay} · ${list.length} time blocks`;
+  $('slotList').innerHTML = list.length ? list.map(s => `
+    <div class="slot-item ${s.done ? 'done' : ''}">
+      <div class="slot-time">${s.start} – ${s.end}</div>
+      <div>
+        <b style="${s.done ? 'text-decoration:line-through' : ''}">${esc(s.title)}</b>
+        <div class="mute" style="font-size:0.75rem">${esc(s.tag)}</div>
+      </div>
+      <div class="row">
+        <button class="ghost" style="padding:6px 10px;font-size:0.8rem" onclick="toggleSlot('${s.id}')">${s.done ? 'Undo' : '✓'}</button>
+        <button class="ghost" style="padding:6px 10px;font-size:0.8rem" onclick="delSlot('${s.id}')">✕</button>
+      </div>
+    </div>
+  `).join('') : '<p class="mute" style="text-align:center;padding:24px 0">No blocks for ' + activeDay + ' yet. Add your first time slot above.</p>';
+}
+$('addSlot').onclick = () => {
+  const title = $('ttTitle').value.trim();
+  if (!title) return toast('Enter an activity title');
+  if (!timetable[activeDay]) timetable[activeDay] = [];
+  timetable[activeDay].push({
+    id: 's' + Date.now(),
+    start: $('ttStart').value || '09:00',
+    end: $('ttEnd').value || '10:00',
+    title,
+    tag: $('ttTag').value,
+    done: false
+  });
+  $('ttTitle').value = '';
+  chime(); saveAll(); renderTimetable(); toast('Added to ' + activeDay);
+};
+window.toggleSlot = id => {
+  const s = (timetable[activeDay] || []).find(x => x.id === id);
+  if (s) { s.done = !s.done; if (s.done) chime(); saveAll(); renderTimetable(); }
+};
+window.delSlot = id => {
+  timetable[activeDay] = (timetable[activeDay] || []).filter(x => x.id !== id);
+  saveAll(); renderTimetable();
+};
+
+// ==================== PERSONAL DIARY ====================
+$('diaryDate').value = iso(new Date());
+function loadDiaryDate(dateStr) {
+  $('diaryDate').value = dateStr;
+  const entry = diary[dateStr] || { title: '', mood: '✨ Radiant', body: '' };
+  $('diaryTitle').value = entry.title || '';
+  $('diaryMood').value = entry.mood || '✨ Radiant';
+  $('diaryBody').value = entry.body || '';
+  updateWordCount();
+}
+function updateWordCount() {
+  const w = $('diaryBody').value.trim().split(/\s+/).filter(Boolean).length;
+  $('diaryWords').textContent = w + (w === 1 ? ' word' : ' words');
+}
+$('diaryBody').oninput = updateWordCount;
+$('diaryDate').onchange = e => loadDiaryDate(e.target.value);
+$('diaryPromptBtn').onclick = () => {
+  const p = DIARY_PROMPTS[Math.floor(Math.random() * DIARY_PROMPTS.length)];
+  $('diaryBody').value = ($('diaryBody').value ? $('diaryBody').value + '\n\n' : '') + p + '\n';
+  updateWordCount();
+};
+$('saveDiary').onclick = () => {
+  const d = $('diaryDate').value || iso(new Date());
+  const body = $('diaryBody').value.trim();
+  const title = $('diaryTitle').value.trim() || 'Untitled Reflection';
+  if (!body) return toast('Write something in your diary first');
+  diary[d] = { title, mood: $('diaryMood').value, body, updated: stamp() };
+  chime(); saveAll(); renderDiaryArchive(); renderCalendar(); toast('Diary page saved ✨');
+};
+function renderDiaryArchive() {
+  const entries = Object.entries(diary).sort((a, b) => b[0].localeCompare(a[0]));
+  $('diaryCount').textContent = entries.length + (entries.length === 1 ? ' entry' : ' entries');
+  $('diaryArchive').innerHTML = entries.length ? entries.map(([d, e]) => `
+    <div class="diary-entry-card" onclick="openDiaryPage('${d}')">
+      <div class="row" style="justify-content:space-between">
+        <b style="color:var(--gold)">${nice(d)} · ${esc(e.title)}</b>
+        <span style="font-size:0.8rem">${esc(e.mood || '')}</span>
+      </div>
+      <p class="mute" style="margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(e.body)}</p>
+    </div>
+  `).join('') : '<p class="mute" style="text-align:center;padding:20px 0">Your private journal pages will appear here.</p>';
+}
+window.openDiaryPage = d => { loadDiaryDate(d); switchTab('diary'); };
+
+// ==================== INTERACTIVE CALENDAR ====================
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let calSelected = iso(new Date());
+
+function renderCalendar() {
+  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  $('calMonthLabel').textContent = `${monthNames[calMonth]} ${calYear}`;
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const todayStr = iso(new Date());
+
+  const saveDates = new Set(Object.values(data).map(v => v.d));
+  const focusDates = new Set(focusHistory.map(f => f.date));
+
+  let html = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => `<div class="cal-dow">${d}</div>`).join('');
+  for (let i = 0; i < firstDay; i++) html += '<div></div>';
+  for (let day = 1; day <= daysInMonth; day++) {
+    const ds = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const dots = [
+      saveDates.has(ds) ? '<i class="dot-save"></i>' : '',
+      diary[ds] ? '<i class="dot-diary"></i>' : '',
+      focusDates.has(ds) ? '<i class="dot-focus"></i>' : '',
+      (calEvents[ds] && calEvents[ds].length) ? '<i class="dot-event"></i>' : ''
+    ].join('');
+    html += `<button class="cal-cell ${ds === calSelected ? 'selected' : ''} ${ds === todayStr ? 'today' : ''}" onclick="selectCalDate('${ds}')">
+      <span>${day}</span>
+      <span class="cal-dots">${dots}</span>
+    </button>`;
+  }
+  $('calGrid').innerHTML = html;
+  renderCalDetails();
+}
+
+window.selectCalDate = ds => {
+  calSelected = ds;
+  renderCalendar();
+};
+
+function renderCalDetails() {
+  $('calSelectedTitle').textContent = new Date(calSelected + 'T00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
+  $('calSelectedMood').textContent = moods[calSelected] ? 'Mood: ' + moods[calSelected] : 'No mood logged';
+
+  const daySaves = Object.entries(data).filter(([, v]) => v.d === calSelected);
+  const dayFocus = focusHistory.filter(f => f.date === calSelected);
+  const dayDiary = diary[calSelected];
+  const dayEvents = calEvents[calSelected] || [];
+
+  let out = '';
+  if (dayEvents.length) {
+    out += `<div style="margin-bottom:12px"><b style="color:var(--gold)">📌 Events & Reminders</b><ul class="list">` +
+      dayEvents.map(ev => `<li><span>${esc(ev.text)}</span><button class="ghost" onclick="delCalEvent('${calSelected}','${ev.id}')">✕</button></li>`).join('') + `</ul></div>`;
+  }
+  if (daySaves.length) {
+    const tot = daySaves.reduce((a, [n]) => a + +n, 0);
+    out += `<div class="pill" style="margin:4px 4px 10px 0">💎 Saved ${rs(tot)} (${daySaves.length} box${daySaves.length > 1 ? 'es' : ''})</div>`;
+  }
+  if (dayFocus.length) {
+    const fm = dayFocus.reduce((a, f) => a + f.mins, 0);
+    out += `<div class="pill" style="margin:4px 4px 10px 0">⏱️ Focused ${fm} mins (${dayFocus.length} session${dayFocus.length > 1 ? 's' : ''})</div>`;
+  }
+  if (dayDiary) {
+    out += `<div class="diary-entry-card" onclick="openDiaryPage('${calSelected}')"><b>📖 ${esc(dayDiary.title)}</b> <span class="mute">${esc(dayDiary.mood || '')}</span><p class="mute" style="margin:6px 0 0">${esc(dayDiary.body.slice(0, 140))}...</p></div>`;
+  } else {
+    out += `<div style="margin-top:10px"><button class="ghost" onclick="openDiaryPage('${calSelected}')">✍️ Write Diary for ${nice(calSelected)}</button></div>`;
+  }
+  $('calDayDetails').innerHTML = out;
+}
+
+$('calPrev').onclick = () => { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); };
+$('calNext').onclick = () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); };
+$('calTodayBtn').onclick = () => { const n = new Date(); calYear = n.getFullYear(); calMonth = n.getMonth(); calSelected = iso(n); renderCalendar(); };
+$('addCalEvent').onclick = () => {
+  const txt = $('calEventInput').value.trim();
+  if (!txt) return toast('Write an event or reminder');
+  if (!calEvents[calSelected]) calEvents[calSelected] = [];
+  calEvents[calSelected].push({ id: 'e' + Date.now(), text: txt });
+  $('calEventInput').value = '';
+  chime(); saveAll(); renderCalendar(); toast('Event added to ' + nice(calSelected));
+};
+window.delCalEvent = (ds, id) => {
+  calEvents[ds] = (calEvents[ds] || []).filter(e => e.id !== id);
+  saveAll(); renderCalendar();
+};
+
+// ==================== SHARE, POSTER, BACKUP, CSV ====================
+$('share').onclick = () => {
+  const m = `I've saved ${rs(sum())} of ₹66,795 in the 2027 Savings Challenge (${Object.keys(data).length}/365 boxes) ✨`;
+  (navigator.clipboard ? navigator.clipboard.writeText(m) : Promise.reject()).then(() => toast('Progress copied!'), () => toast(m));
+};
+$('exp').onclick = () => {
+  modal('<h2>Export Full Backup</h2><p class="mute">Copy and save this in your notes.</p><textarea id="code" rows="5" readonly></textarea>', () => {
+    const c = JSON.stringify({ ticks: data, dream, resolutions, focusHistory, timetable, diary, calEvents, moods });
+    (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(() => toast('Backup copied'), () => toast('Select and copy manually'));
+  }, 'Copy');
+  $('code').value = JSON.stringify({ ticks: data, dream, resolutions, focusHistory, timetable, diary, calEvents, moods });
+};
+$('imp').onclick = () => {
+  modal('<h2>Import Backup</h2><p class="mute">Paste your backup JSON below.</p><textarea id="code" rows="5"></textarea>', () => {
+    try {
+      const parsed = JSON.parse($('code').value);
+      if (parsed.ticks) {
+        data = clean(parsed.ticks);
+        if (parsed.dream) dream = parsed.dream;
+        if (Array.isArray(parsed.resolutions)) resolutions = parsed.resolutions;
+        if (Array.isArray(parsed.focusHistory)) focusHistory = parsed.focusHistory;
+        if (parsed.timetable) timetable = parsed.timetable;
+        if (parsed.diary) diary = parsed.diary;
+        if (parsed.calEvents) calEvents = parsed.calEvents;
+        if (parsed.moods) moods = parsed.moods;
+      } else {
+        const r = clean(parsed);
+        if (!Object.keys(r).length) throw 0;
+        data = r;
+      }
+      saveAll(); drawAll(); toast('Backup imported!');
+    } catch (e) { toast('Invalid backup format.'); }
+  }, 'Import');
+};
+$('csv').onclick = () => {
+  const rows = [['Date', 'Amount', 'Saved at', 'Note'], ...Object.entries(data).sort((a, b) => a[1].d.localeCompare(b[1].d)).map(([n, x]) => [x.d, n, x.at, x.note.replace(/^[=+\-@]/, "'$&")])];
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(w => w.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n')], { type: 'text/csv' }));
+  a.download = 'savings-2027.csv'; a.click();
+};
+$('clear').onclick = () => modal('<h2>Reset all savings ticks?</h2><p class="mute">This only resets the 365 savings boxes. Export a backup first.</p>', () => { data = {}; saveAll(); drawSavings(); toast('All ticks cleared'); }, 'Reset');
+
+// Luxury Shareable Poster Generator
+$('card').onclick = () => {
+  const c = document.createElement('canvas');
+  c.width = 1080; c.height = 1350;
+  const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 1080, 1350);
+  g.addColorStop(0, '#1f170b'); g.addColorStop(0.5, '#0c0b10'); g.addColorStop(1, '#1a1320');
+  x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+  x.strokeStyle = '#e5c47a'; x.lineWidth = 5; x.strokeRect(48, 48, 984, 1254);
+  x.strokeStyle = 'rgba(229,196,122,0.35)'; x.lineWidth = 2; x.strokeRect(64, 64, 952, 1222);
+  x.textAlign = 'center';
+  const focusMins = focusHistory.reduce((a, f) => a + (f.mins || 0), 0);
+  const resDone = (resolutions.length ? resolutions : DEFAULT_RESOLUTIONS).filter(r => r.done).length;
+  [
+    ['2027 ATELIER · SAVINGS VAULT', 34, 190, '#aba193'],
+    [$('hello').textContent.replace(/^Good (Morning|Afternoon|Evening), | 👋$/g, ''), 56, 300, '#f7f2e8'],
+    [rs(sum()), 170, 590, '#e5c47a'],
+    ['saved of ₹66,795', 44, 680, '#f7f2e8'],
+    [Object.keys(data).length + ' / 365 boxes  ·  ' + focusMins + 'm focused', 38, 820, '#aba193'],
+    [resDone + ' resolutions achieved', 38, 890, '#aba193'],
+    [rank(), 56, 1080, '#f8e4b0']
+  ].forEach(([w, z, y, col]) => {
+    x.fillStyle = col;
+    x.font = `600 ${z}px Georgia, serif`;
+    x.fillText(w, 540, y, 900);
+  });
+  c.toBlob(async b => {
+    const f = new File([b], '2027-atelier-card.png', { type: 'image/png' });
+    try { if (navigator.canShare && navigator.canShare({ files: [f] })) return await navigator.share({ files: [f] }); }
+    catch (e) { if (e.name === 'AbortError') return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; a.click();
+  });
+};
+
+// Countdown
+function tickDown() {
+  const ms = new Date(2027, 0, 1) - new Date();
+  if (ms <= 0) { $('count').textContent = '✨ 2027 is Live'; return; }
+  const s = ms / 1000 | 0;
+  $('count').textContent = `🎆 2027 in ${s / 86400 | 0}d ${(s / 3600 | 0) % 24}h ${(s / 60 | 0) % 60}m`;
+}
+tickDown(); setInterval(tickDown, 1000);
+
+function drawAll() {
+  drawSavings();
+  renderResolutions();
+  renderFocusGoals();
+  renderFocusHistory();
+  renderTimetable();
+  loadDiaryDate($('diaryDate').value || iso(new Date()));
+  renderDiaryArchive();
+  renderMoodBar();
+  renderCalendar();
+  updateFocusUI();
+}
+
+// ==================== FIREBASE AUTH & SYNC ====================
+const problem = typeof firebase === 'undefined'
+  ? 'Firebase did not load. Open the deployed link in Chrome.'
+  : Object.values(firebaseConfig).includes('PASTE')
+    ? 'Setup pending: add your Firebase config in index.html.'
+    : '';
+
+if (problem) {
+  $('enter').onclick = () => toast(problem);
+  toast(problem);
+  drawAll();
+} else {
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth(), db = firebase.firestore();
+  db.enablePersistence().catch(() => {});
+
+  $('enter').onclick = () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(() => toast('Login failed. Open this link in Chrome or Safari.'));
+  $('out').onclick = () => auth.signOut().then(() => location.reload());
+
+  function renderSimpleList(id, rows) {
+    $(id).replaceChildren(...rows.map(([x, y]) => {
+      const li = document.createElement('li'), p = document.createElement('b'), q = document.createElement('small');
+      p.textContent = x; q.textContent = y; q.className = 'mute';
+      li.append(p, q); return li;
+    }));
+  }
+
+  auth.onAuthStateChanged(async u => {
+    if (!u) return;
+    const hr = new Date().getHours();
+    const gWord = hr < 12 ? 'Good Morning' : hr < 17 ? 'Good Afternoon' : 'Good Evening';
+    $('hello').textContent = `${gWord}, ${(u.displayName || 'Friend').split(' ')[0]} 👋`;
+    $('sync').textContent = 'Syncing vault…';
+
+    db.doc(`users/${u.uid}/saves/${DEMO ? 'demo' : 'real'}`).onSnapshot({ includeMetadataChanges: true }, snap => {
+      if (!snap.exists && snap.metadata.fromCache) return;
+      const v = snap.data() || {};
+      data = clean(v.ticks);
+      dream = String(v.dream || '');
+      resolutions = Array.isArray(v.resolutions) ? v.resolutions : [];
+      focusGoals = Array.isArray(v.focusGoals) ? v.focusGoals : [];
+      focusHistory = Array.isArray(v.focusHistory) ? v.focusHistory : [];
+      timetable = v.timetable && typeof v.timetable === 'object' ? v.timetable : {};
+      diary = v.diary && typeof v.diary === 'object' ? v.diary : {};
+      calEvents = v.calEvents && typeof v.calEvents === 'object' ? v.calEvents : {};
+      moods = v.moods && typeof v.moods === 'object' ? v.moods : {};
+      ref = snap.ref;
+
+      if (document.activeElement !== $('dream')) $('dream').value = dream;
+      $('welcome').hidden = true;
+      $('sync').textContent = snap.metadata.hasPendingWrites ? 'Saving…' : 'Cloud Synced';
+      drawAll();
+    }, () => toast('Could not load your data. Try again.'));
+
+    const me = db.doc('members/' + u.uid), now = stamp();
+    try {
+      const old = await me.get();
+      await me.set({ name: u.displayName || '', email: u.email || '', joined: (old.exists && old.data().joined) || now, seen: now });
+    } catch (e) {}
+
+    if (u.email === OWNER_EMAIL) {
+      $('friends').hidden = $('inbox').hidden = false;
+      db.collection('members').onSnapshot(q => renderSimpleList('members', q.docs.map(d => {
+        const v = d.data();
+        return [String(v.name), v.email + ' · last seen ' + when(v.seen)];
+      })));
+      db.collection('queries').onSnapshot(q => renderSimpleList('msgs', q.docs.map(d => {
+        const v = d.data();
+        return [String(v.from), String(v.text)];
+      })));
+    }
+  });
+
+  $('send').onclick = async () => {
+    const u = auth.currentUser, text = $('msg').value.trim();
+    if (!u || !text) return toast('Write a message first');
+    try {
+      await db.collection('queries').add({ uid: u.uid, from: u.email, text, at: stamp() });
+      $('msg').value = ''; toast('Message sent ✓');
+      if (WEB3FORMS_KEY && WEB3FORMS_KEY !== 'PASTE') {
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: '2027 Atelier Message', email: u.email, name: u.displayName, message: text })
+        }).catch(() => {});
+      }
+    } catch (e) { toast('Message not sent. Try again.'); }
+  };
+
+  drawAll();
+}
+</script>
+</body>
+</html>
