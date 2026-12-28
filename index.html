@@ -58,19 +58,28 @@ h1{font-size:2.3rem;background:linear-gradient(90deg,var(--gold),#d9679b,var(--g
 @keyframes shine{to{background-position:200%}}
 section{border-radius:26px}.stats>div{background:var(--t2,#f0ebff);border-radius:16px;padding:10px 4px}
 #next,#quote{text-align:center;font-weight:700}#quote{color:var(--mute);font-style:italic}
+:root[data-pal=royal]{color-scheme:dark;--bg:#0f0b05;--card:rgba(233,196,106,.07);--line:#6b5524;--gold:#f0ca6b;--text:#fbf3df;--mute:#c3b28a;--bg1:#2a1f08;--bg2:#0f0b05;--bg3:#1d1606;--a:#f0ca6b;--t1:#1f190c;--t2:#261e0d;--t3:#1b160b;--solid:#1a140a}
+:root[data-pal=royal] #grid button.on,:root[data-pal=midnight] #grid button.on{color:#14392b}
+:root[data-pal=royal] #toast{color:#1a140a}
+#jar{width:120px;height:150px;margin:8px auto;border:4px solid var(--line);border-radius:18px 18px 38px 38px;position:relative;overflow:hidden;background:var(--t1,#fff0f6)}
+#jar i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#ffe39a,#d9a520);transition:height 1s}
+#rank,#count{text-align:center;font-weight:700}
 </style></head><body>
-<div id="welcome"><h1>2027 Savings<br>Challenge</h1><p class="mute">365 days. ₹66,795. Happy New Year!</p><button class="go" id="enter">Continue with Google</button><p class="mute">Your ticks stay private. The site owner can see your name,<br>email and when you last opened it.</p></div>
+<div id="welcome"><p><b>🎁 A New Year gift from Kavya</b></p><h1>2027 Savings<br>Challenge</h1><p class="mute">365 days. ₹66,795. Happy New Year!</p><button class="go" id="enter">Continue with Google</button><p class="mute">Your ticks stay private. The site owner can see your name,<br>email and when you last opened it.</p></div>
 <main>
 <h1>2027 Savings Challenge</h1>
 <p class="mute" style="text-align:center">1 Jan to 31 Dec. One box a day, any amount you like.</p>
 <p id="quote"></p>
-<section id="demo" hidden><b>Demo mode.</b> Try ticking now. On 1 January 2027 the real challenge starts empty. <button id="reset">Clear demo</button></section>
+<p id="count"></p>
+<p id="demo" class="mute" style="text-align:center" hidden>✨ Warm-up days: fresh start on 1 January <button id="reset" style="padding:3px 10px">Reset</button></p>
 <p style="text-align:center"><b id="hello"></b><br><small class="mute" id="sync"></small></p>
-<div class="row" style="justify-content:center"><select id="pal" aria-label="Theme"><option value="">🌸 Blossom</option><option value="sage">🌿 Sage</option><option value="ocean">🌊 Ocean</option><option value="lavender">💜 Lavender</option><option value="peach">🍑 Peach</option><option value="midnight">🌙 Midnight</option></select><button id="share">Share progress</button></div>
+<div class="row" style="justify-content:center"><select id="pal" aria-label="Theme"><option value="">🌸 Blossom</option><option value="sage">🌿 Sage</option><option value="ocean">🌊 Ocean</option><option value="lavender">💜 Lavender</option><option value="peach">🍑 Peach</option><option value="midnight">🌙 Midnight</option><option value="royal">👑 Royal Gold</option></select><button id="share">Share progress</button><button id="card">✨ Poster</button><button id="sound"></button></div>
 <section><h2>My 2027 dream</h2><div class="row"><input id="dream" maxlength="60" placeholder="e.g. new phone, a trip" aria-label="My dream"></div></section>
 <section>
  <div class="ring" id="ring"><div><b id="total"></b><span class="mute">saved of ₹66,795</span><span id="pct"></span></div></div>
  <p id="next"></p>
+ <div id="jar" role="img" aria-label="Savings jar"><i></i></div>
+ <p id="rank"></p>
  <div class="stats">
   <div><b id="left"></b><span>remaining</span></div>
   <div><b id="days"></b><span>days completed</span></div>
@@ -126,9 +135,9 @@ function tap(n){
  const today=iso(new Date);
  const free=freeDays();
  if(!free.length)return toast('Every day so far has a tick. Come back tomorrow.');
- const opts=free.map(d=>`<option value="${d}">${DEMO?'Demo, today':d==today?'Today':'Missed day'}: ${nice(d)}</option>`).join('');
+ const opts=free.map(d=>`<option value="${d}">${DEMO?'Warm-up, today':d==today?'Today':'Missed day'}: ${nice(d)}</option>`).join('');
  modal(`<h2>Save ${rs(n)}?</h2><p>Tick it after you’ve put the money aside.</p><select id="day" aria-label="Day">${opts}</select><input id="note" maxlength="60" placeholder="Note (optional)" style="width:100%;margin-bottom:10px" aria-label="Note">`,()=>{
-  const before=sum();data[n]={d:$('day').value,at:stamp(),note:$('note').value.trim()};save();draw();
+  const before=sum();chime();data[n]={d:$('day').value,at:stamp(),note:$('note').value.trim()};save();draw();
   const m=[1,.75,.5,.25].find(p=>before<GOAL*p&&sum()>=GOAL*p);
   if(m){coins();toast(m==1?'You did it. ₹66,795 saved!':m*100+'% of your goal reached!')}else toast(rs(n)+' saved')},'Tick it')
 }
@@ -148,6 +157,7 @@ function draw(){
  $('dleft').textContent=Math.min(365,Math.max(0,Math.ceil((new Date(2028,0,1)-new Date)/864e5)));
  const nx=[.25,.5,.75,1].find(p=>t<GOAL*p);$('next').textContent=nx?rs(Math.ceil(GOAL*nx)-t)+' to reach '+nx*100+'%':'Goal complete 🎉';
  $('badges').innerHTML=got.map(([n,ok])=>`<span class="chip${ok?' got':''}">${n}</span>`).join('');
+ const rk=rank();$('rank').textContent=rk;$('jar').firstChild.style.height=(t?Math.max(4,t/GOAL*100):0)+'%';
  $('total').textContent=rs(t);$('left').textContent=rs(GOAL-t);$('days').textContent=(DEMO?Object.keys(data).length:dates.size)+'/365';$('pct').textContent=p.toFixed(1)+'%';$('ring').style.setProperty('--p',p);
  let s=0,d=new Date;if(!dates.has(iso(d)))d.setDate(d.getDate()-1);while(dates.has(iso(d))){s++;d.setDate(d.getDate()-1)}$('streak').textContent=s;
  for(let n=1;n<=365;n++){const b=$('b'+n);b.classList.toggle('on',!!data[n]);b.setAttribute('aria-pressed',!!data[n])}
@@ -158,7 +168,7 @@ function draw(){
  $('hist').innerHTML=h.length?h.map(([n,x])=>`<li><span>${nice(x.d)}<br><small class="mute">Saved ${when(x.at)}${x.note?' · '+esc(x.note):''}</small></span><b>${rs(+n)}</b><button onclick="tap(${n})">Undo</button></li>`).join(''):'<li class="mute">No ticks yet. Your first one goes here.</li>';
 }
 $('demo').hidden=!DEMO;
-$('reset').onclick=()=>modal('<h2>Clear demo ticks?</h2>',()=>{data={};save();draw();toast('Demo cleared')},'Clear');
+$('reset').onclick=()=>modal('<h2>Reset warm-up ticks?</h2>',()=>{data={};save();draw();toast('Warm-up cleared')},'Reset');
 const pref=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch(e){return''}};
 const pal=v=>{document.documentElement.dataset.pal=v;$('pal').value=v;pref('pal2027',v)};
 pal(pref('pal2027'));$('pal').onchange=e=>pal(e.target.value);
@@ -192,6 +202,16 @@ $('send').onclick=async()=>{const u=auth.currentUser,text=$('msg').value.trim();
  try{await db.collection('queries').add({uid:u.uid,from:u.email,text,at:stamp()});$('msg').value='';toast('Message sent');
   fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'Savings Challenge question',email:u.email,name:u.displayName,message:text})}).catch(()=>{})
  }catch(e){toast('Message not sent. Try again.')}};
+function rank(){const t=sum();return t>=GOAL?'💎 Diamond saver':t>=GOAL*.75?'🏆 Platinum saver':t>=GOAL/2?'🥇 Gold saver':t>=GOAL/4?'🥈 Silver saver':'🥉 Bronze saver'}
+let muted=pref('mute2027')==='1';
+const icon=()=>$('sound').textContent=muted?'🔇 Sound off':'🔔 Sound on';
+$('sound').onclick=()=>{muted=!muted;pref('mute2027',muted?'1':'0');icon()};icon();
+function chime(){if(navigator.vibrate)navigator.vibrate(40);if(muted)return;try{const c=new AudioContext;[880,1320].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),at=c.currentTime+i*.1;o.frequency.value=f;g.gain.setValueAtTime(.15,at);g.gain.exponentialRampToValueAtTime(.001,at+.4);o.connect(g).connect(c.destination);o.start(at);o.stop(at+.4)});setTimeout(()=>c.close(),900)}catch(e){}}
+function tickDown(){const ms=new Date(2027,0,1)-new Date;if(ms<=0){$('count').textContent='';return}const s=ms/1000|0;$('count').textContent=`🎆 New Year in ${s/86400|0}d ${(s/3600|0)%24}h ${(s/60|0)%60}m ${s%60}s`}
+tickDown();setInterval(tickDown,1000);
+$('card').onclick=()=>{const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#2a1f08');g.addColorStop(1,'#0f0b05');x.fillStyle=g;x.fillRect(0,0,1080,1350);x.strokeStyle='#f0ca6b';x.lineWidth=6;x.strokeRect(45,45,990,1260);x.textAlign='center';
+ [['2027 Savings Challenge',64,250],[$('hello').textContent.replace(/^Hi, | 👋$/g,''),52,400],[rs(sum()),180,700],['saved of ₹66,795',48,800],[Object.keys(data).length+' of 365 boxes',48,920],[rank(),60,1100]].forEach(([w,z,y])=>{x.fillStyle=z>60?'#f0ca6b':'#fbf3df';x.font=`600 ${z}px Georgia,serif`;x.fillText(w,540,y,940)});
+ c.toBlob(async b=>{const f=new File([b],'savings-2027.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[f]}))return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()})};
 const Q=['Small amounts add up.','One box today is one step closer.','Save first, then spend.','Missed a day? Just start again.','Your dream is worth a box a day.'];
 $('quote').textContent=Q[new Date().getDate()%Q.length];
 $('csv').onclick=()=>{const rows=[['Date','Amount','Saved at','Note'],...Object.entries(data).sort((a,b)=>a[1].d.localeCompare(b[1].d)).map(([n,x])=>[x.d,n,x.at,x.note.replace(/^[=+\-@]/,"'$&")])];
